@@ -1,9 +1,4 @@
 <?php
-/**
- * Loads the color picker javascript
- */
-
-
 
 /**
  * Loads the image management javascript
@@ -32,7 +27,7 @@ add_action( 'admin_enqueue_scripts', 'prfx_image_enqueue' );
  * Adds a meta box to the post editing screen
  */
 function prfx_custom_meta() {
-    add_meta_box( 'prfx_meta', __( 'Select PDF (Required Field)', 'prfx-textdomain' ), 'prfx_meta_callback', 'pdfposter','normal','high');
+    add_meta_box( 'prfx_meta', __( 'Select PDF (Required)', 'prfx-textdomain' ), 'prfx_meta_callback', 'pdfposter','normal','high');
 }
 add_action( 'add_meta_boxes', 'prfx_custom_meta' );
 

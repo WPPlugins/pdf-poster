@@ -1,9 +1,9 @@
 === PDF Poster - Embed pdf file in Wordpress===
-Tags: pdf,embed pdf,pdf file,show pdf,pdf plugin, pdf viewer, document, pdf file embeder, pdf embeder, document embeder, embed document, publish document, post pdf file, post pdf, post document, embed file, embed object, pdf document, pdfjs, pdf.js, pdf js shortcode, pdf embeder
+Tags:PDF Embedder,embed pdf,pdf viewer, pdf, pdf plugin, document, pdf file embeder, pdf embeder, document embeder, embed document, publish document, post pdf file, post pdf, post document, embed file, embed object, pdf document, pdfjs, pdf.js, pdf embeder
 Donate link: https://goo.gl/6V7orv
 Requires at least: 3.0.1
-Tested up to: 5.0.3
-Stable tag: 1.0
+Tested up to: 5.1.1
+Stable tag: 1.2
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -56,3 +56,9 @@ No, you only can embed pdf file.
 
 = 1.0 =
 * Initial Release
+= 1.1 =
+* fix an issue with pdf positions
+= 1.2 =
+* removed an ad.
+* fix issue which causes centralize the content.
+* Improved performance. 

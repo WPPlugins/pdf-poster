@@ -3,7 +3,7 @@
  * Plugin Name: PDF poster free
  * Plugin URI:  http://1infosoft.com/
  * Description: You can easily embed/ show pdf file in your wordress website using this plugin.
- * Version:     1.1
+ * Version:     1.2
  * Author:      Abu Hayat polash
  * Author URI:  http://abuhayatpolash.com
  * License:     GPLv3
@@ -12,12 +12,6 @@
 /*Some Set-up*/
 define('PDFP_PLUGIN_DIR', WP_PLUGIN_URL . '/' . plugin_basename( dirname(__FILE__) ) . '/' ); 
 
-
-function wpdocs_theme_name_scripts() {
-    wp_enqueue_style( 'style-name', PDFP_PLUGIN_DIR."style/stl.css" );
-
-}
-add_action( 'wp_enqueue_scripts', 'wpdocs_theme_name_scripts' );
 
 
 //Remove post update massage and link
@@ -132,18 +126,18 @@ function pdfp_cpt_content_func($atts){
 ?>
 <?php ob_start(); ?>
 <?php if(!empty(get_post_meta($id,'meta-image', true))){?>
-	<div id="buttons" style="margin-bottom:10px;  text-align: center;">
+	<div id="buttons" style="margin-bottom:10px;">
 	<?php if(!empty(get_post_meta($id,'pdfp_onei_pp_pgname', true))):?>File name :  <?php $url =get_post_meta($id,'meta-image', true);$name = basename($url); echo $name; ?><br/> <?php endif;?>
 
 
-	<?php if(!empty(get_post_meta($id,'pdfp_onei_pp_download_button', true))):?><a style="margin-bottom: 10px;" download href="<?php echo get_post_meta($id,'meta-image', true); ?>" class="btn blue">Download PDF File</a><br/><?php endif;?>
+	<?php if(!empty(get_post_meta($id,'pdfp_onei_pp_download_button', true))):?><a style="margin-bottom: 10px;" download href="<?php echo get_post_meta($id,'meta-image', true); ?>" class="button button-primary button-hero">Download PDF File</a><br/><?php endif;?>
 	<?php
 	$file_name=get_post_meta($id,'meta-image', true);
 	$pdf_height=get_post_meta($id,'pdfp_onei_pp_height', true);
 	$pdf_width=get_post_meta($id,'pdfp_onei_pp_width', true);
 	$pdf_download=get_post_meta($id,'pdfp_onei_pp_download_button', true);
 	$print=get_post_meta($id,'pdfp_onei_pp_print', true);
-	$openfile="true";
+	$openfile="false";
 
   if (empty($pdf_height)) {$pdf_height = '1300';}
   if (empty($pdf_width)) {$pdf_width = '100%';}
@@ -225,15 +219,7 @@ function pdfp_dashboard_widget_function() {
 	echo '
 <p>It is hard to continue development and support for this plugin without contributions from users like you. If you enjoy using the plugin and find it useful, please consider support by <b>DONATION</b> Or <b>BUY THE PRO VERSION (NO AD )</b> of the Plugin. Your support will help encourage and support the plugin’s continued development and better user support.</p>
 <p>You dont have to visit my store! You can buy it form HERE. Just click "I want this" button Below.</p>
-<div style="text-align:center">
-<form action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_top">
-<input type="hidden" name="cmd" value="_s-xclick">
-<input type="hidden" name="hosted_button_id" value="6EECQ2TRY3VKY">
-<input type="image" src="https://www.paypalobjects.com/en_US/i/btn/btn_donateCC_LG.gif" border="0" name="submit" alt="PayPal - The safer, easier way to pay online!">
-<img alt="" border="0" src="https://www.paypalobjects.com/en_US/i/scr/pixel.gif" width="1" height="1">
-</form>
-
-</div>
+<center><a href="https://www.paypal.me/polashpiu/15usd"><img src="'.PDFP_PLUGIN_DIR.'img/donate.gif" alt="paypal" /></a></center>
 <br />
 <script src="https://gumroad.com/js/gumroad-embed.js"></script>
 <div class="gumroad-product-embed" data-gumroad-product-id="zUvK"><a href="https://gumroad.com/l/zUvK">Loading...</a></div>
@@ -248,7 +234,7 @@ add_action( 'wp_dashboard_setup', 'pdfp_add_dashboard_widgets' );
 function pdfp_myplugin_add_meta_box() {
 	add_meta_box(
 		'donation',
-		__( 'BUY NOw', 'myplugin_textdomain' ),
+		__( 'BUY NOW', 'myplugin_textdomain' ),
 		'pdfp_callback_donation',
 		'pdfposter'
 	);	
@@ -276,80 +262,3 @@ function pdfp_callback( ) {echo '<a href="http://1infosoft.com"><img src="'.PDFP
 <p>We Create Amazing WordPress Stuff, Do Web & Mobile App Development.</p>
 
 ';};
-add_action( 'admin_notices', 'pdfp_review_request' );
-function pdfp_review_request(){
-
-
-    ?>
-    <style type="text/css">
-        .sfReviewButton{
-            display: inline-block;
-            padding: 6px 12px;
-            margin-bottom: 0;
-            font-size: 14px;
-            font-weight: 400;
-            line-height: 1.42857143;
-            text-align: center;
-            white-space: nowrap;
-            vertical-align: middle;
-            -ms-touch-action: manipulation;
-            touch-action: manipulation;
-            cursor: pointer;
-            -webkit-user-select: none;
-            -moz-user-select: none;
-            -ms-user-select: none;
-            user-select: none;
-            background-image: none;
-            border: 1px solid transparent;
-            border-radius: 4px;
-            color: #fff;
-            background-color: #5bc0de;
-            border-color: #46b8da;
-            text-decoration: none;
-        }
-
-        .sfReviewButton:hover{
-            color: #fff;
-            background-color: #31b0d5;
-            border-color: #269abc;
-        }
-    </style>
-        <div class="notice notice-info is-dismissable sfReviewNotice" style="clear:both; padding-bottom:0;">
-            <div style="padding-top: 5px;">
-                <img style="display: inline-block;width:128px;vertical-align: top;" src="https://ps.w.org/pdf-poster/assets/icon-128x128.png">
-
-                <table style="width:calc(100% - 135px);float:right;">
-                    <tbody  style="width:calc(100% - 135px);">
-                        <tr>
-                            <td>
-                                <div style="display: inline-block; vertical-align: top;"><span style="font-size: 24px;font-family: Verdana">Are you enjoying PDF poster Plugin ?</span></div>
-                            </td>
-
-                        </tr>
-                        <tr>
-                            <td style="border: 1px dashed #dddddd;height: 60px;vertical-align: top; width: 50%;">
-                                <div style="text-align: left;margin-top:5px;padding:1px;">
-                                    <span style="font-size: 15px;color:#666666">Yes I Am =)</span>
-                                    <div style="text-align: center">
-                                        <a target="_blank" class="sfReviewButton" href="https://wordpress.org/support/plugin/pdf-poster/reviews/?filter=5">Great!! could you leave a review?</a>
-                                    </div>
-
-                                </div>
-                            </td>
-                            <td style="border: 1px dashed #dddddd;height: 60px;vertical-align: top;width: 50%;">
-                                <div style="text-align: left;margin-top:5px;padding:1px;">
-                                    <span style="font-size: 15px;color:#666666">No i am not =(</span>
-                                    <div style="text-align: center">
-                                        <a target="_blank" class="sfReviewButton" href="https://docs.google.com/forms/d/1tZ3o_JXDppPZEz0oS1W2ZXt3NGFmTsySr8oyNJBYwCE/">Sorry for that! what can we do to improve?</a>
-                                    </div>
-
-                                </div>
-                            </td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-		</div>
-
-    <?php
-}
