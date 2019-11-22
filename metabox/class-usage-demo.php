@@ -14,7 +14,7 @@ if (is_admin()){
    */
   $config = array(
     'id'             => 'demo_meta_box',          // meta box id, unique per meta box
-    'title'          => 'Visibility settings (All field below is optional.)',          // meta box title
+    'title'          => 'Viewer Settings (Optional)',          // meta box title
     'pages'          => array('pdfposter'),      // post types, accept custom post types as well, default is array('post'); optional
     'context'        => 'normal',            // where the meta box appear: normal (default), advanced, side; optional
     'priority'       => 'high',            // order of meta box: high (default), low; optional
@@ -33,15 +33,15 @@ if (is_admin()){
    * Add fields to your meta box
    */
   //Height field
-  $my_meta->addNumber($prefix.'onei_pp_height',array('name'=> 'Height','std' => '','desc' =>' Leave blank if you want to use default height (1300 Px)'));
+  $my_meta->addNumber($prefix.'onei_pp_height',array('name'=> 'Height','std' => '1122','desc' =>' Leave blank if you want to use default height (1122 Px)'));
   //width field
   $my_meta->addNumber($prefix.'onei_pp_width',array('name'=> 'Width','std' => '','desc' =>' Leave blank if you want to use default width (100%)')); 
   //Page # field
-  $my_meta->addCheckbox($prefix.'onei_pp_print',array('name'=> 'Allow Print','std' => '','desc' =>'Check if you allow visitor to print the pdf file .'));    
+  $my_meta->addCheckbox($prefix.'onei_pp_print',array('name'=> 'Allow Print','std' => '','desc' =>'Check if you allow visitors to print the pdf file .'));    
   //checkbox field
-  $my_meta->addCheckbox($prefix.'onei_pp_pgname',array('name'=> 'Show File Name On top','std' => '','desc' =>'Check if you want to show File name in top.'));
+  $my_meta->addCheckbox($prefix.'onei_pp_pgname',array('name'=> 'Show File Name On top','std' => '','desc' =>'Check if you want to show File name on top.'));
    //checkbox field
-  $my_meta->addCheckbox($prefix.'onei_pp_download_button',array('name'=> 'Enable Download Button','std' => '','desc' =>'Check if you want to show Download Button in top.')); 
+  //$my_meta->addCheckbox($prefix.'onei_pp_download_button',array('name'=> 'Enable Download Button','std' => '','desc' =>'Check if you want to show Download Button on top.')); 
 
   /*
    * Don't Forget to Close up the meta box Declaration 

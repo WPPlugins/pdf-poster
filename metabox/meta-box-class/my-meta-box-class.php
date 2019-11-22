@@ -1,111 +1,32 @@
 <?php 
-/**
- * Custom Meta Box Class
- *
- * The Meta Box Class is used by including it in your plugin files and using its methods to 
- * create custom meta boxes for custom post types. It is meant to be very simple and 
- * straightforward. For name spacing purposes, All Types metabox ( meaning you can do anything with it )
- * is used. 
- *
- * This class is derived from Meta Box script by Rilwis<rilwis@gmail.com> version 3.2. which later was forked 
- * by Cory Crowley (email: cory.ivan@gmail.com) The purpose of this class is not to rewrite the script but to 
- * modify and change small things and adding a few field types that i needed to my personal preference. 
- * The original author did a great job in writing this class, so all props goes to him.
- * 
- * @version 3.1.1
- * @copyright 2011 - 2013
- * @author Ohad Raz (email: admin@bainternet.info)
- * @link http://en.bainternet.info
- * 
- * @license GNU General Public LIcense v3.0 - license.txt
- * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
- * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
- * FITNESS FOR A PARTICULAR PURPOSE AND NON-INFRINGEMENT. IN NO EVENT SHALL THE
- * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
- * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
- * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
- * THE SOFTWARE.
- *
- * @package MY Meta Box Class
- */
+
 
 if ( ! class_exists( 'AT_Meta_Box') ) :
 
-/**
- * All Types Meta Box class.
- *
- * @package All Types Meta Box
- * @since 1.0
- *
- * @todo Nothing.
- */
+
 class AT_Meta_Box {
-  
-  /**
-   * Holds meta box object
-   *
-   * @var object
-   * @access protected
-   */
+
   protected $_meta_box;
   
-  /**
-   * Holds meta box fields.
-   *
-   * @var array
-   * @access protected
-   */
+
   protected $_prefix;
   
-  /**
-   * Holds Prefix for meta box fields.
-   *
-   * @var array
-   * @access protected
-   */
+
   protected $_fields;
   
-  /**
-   * Use local images.
-   *
-   * @var bool
-   * @access protected
-   */
+
   protected $_Local_images;
   
-  /**
-   * SelfPath to allow themes as well as plugins.
-   *
-   * @var string
-   * @access protected
-   * @since 1.6
-   */
+
   protected $SelfPath;
   
-  /**
-   * $field_types  holds used field types
-   * @var array
-   * @access public
-   * @since 2.9.7
-   */
+
   public $field_types = array();
 
-  /**
-   * $inGroup  holds groupping boolean
-   * @var boolean
-   * @access public
-   * @since 2.9.8
-   */
+
   public $inGroup = false;
 
-  /**
-   * Constructor
-   *
-   * @since 1.0
-   * @access public
-   *
-   * @param array $meta_box 
-   */
+
   public function __construct ( $meta_box ) {
     
     // If we are not in admin area exit.

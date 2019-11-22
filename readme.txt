@@ -1,13 +1,13 @@
-=== PDF Poster - Embed pdf file in Wordpress===
+=== PDF Poster - Embed pdf file in Wordpress -Pdf Viewer ===
 Tags:PDF Embedder,embed pdf,pdf viewer, pdf, pdf plugin, document, pdf file embeder, pdf embeder, document embeder, embed document, publish document, post pdf file, post pdf, post document, embed file, embed object, pdf document, pdfjs, pdf.js, pdf embeder
-Donate link: https://goo.gl/6V7orv
+Donate link: https://gum.co/wpdonate
 Requires at least: 3.0.1
-Tested up to: 5.1.1
-Stable tag: 1.2
+Tested up to: 5.2.4
+Stable tag: 1.3
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
-Embed/post Pdf files in your wordpress website/blog. Very easy to use and user friendly lite weight plugin. 
+Embed/post Pdf files in your wordpress website/blog. Very easy to use, user friendly & lite weight plugin. 
 
 == Description ==
 
@@ -16,6 +16,23 @@ Pdf poster is a awesome plugin which you can use to display /embed a pdf file in
 
 Wanna see how it works? [Click Here To see demo ](http://1infosoft.com/products/pdf-poster-demo/ "See demo")  
 
+= Pro version features = 
+
+- No ads.
+
+- Control over download button.
+
+- Control Over View full screen Button.
+
+- Prevent Right Click to protect your file content.
+
+- Set Jump to page number to show a specific page of pdf file.
+
+- Added Shortcode generator in post / page editor.
+
+- Improved performance. 
+
+Get The PRO here:  [BUY The PDF Poster PRO ](https://gum.co/zUvK "BUY NOW")  
 
 == Installation ==
 
@@ -56,9 +73,14 @@ No, you only can embed pdf file.
 
 = 1.0 =
 * Initial Release
+
 = 1.1 =
 * fix an issue with pdf positions
+
 = 1.2 =
 * removed an ad.
 * fix issue which causes centralize the content.
 * Improved performance. 
+
+= 1.3 =
+* Fix an issue  

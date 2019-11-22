@@ -39,12 +39,16 @@ add_action( 'add_meta_boxes', 'prfx_custom_meta' );
     $prfx_stored_meta = get_post_meta( $post->ID );
     ?>
 	
-	<?php //PDF Uploader----------  ?>
 	<p>
-		<label for="meta-image" class="prfx-row-title"><?php _e( 'Example File Upload', 'prfx-textdomain' )?></label>
+		<label for="meta-image" class="prfx-row-title"><?php _e( 'Select a .pdf file', 'prfx-textdomain' )?></label>
 		<input type="text" name="meta-image" id="meta-image" value="<?php if ( isset ( $prfx_stored_meta['meta-image'] ) ) echo $prfx_stored_meta['meta-image'][0]; ?>" />
 		<input type="button" id="meta-image-button" class="button" value="<?php _e( 'Choose PDF File', 'prfx-textdomain' )?>" />
-	</p>	
+	</p>
+	<p><b>Attention Please !</b></p>
+	<dl>
+		<dd>- Some user reported us that Internet download manager (IDM) desktop app causes an error <i><a target="_blank" href="<?php echo PDFP_PLUGIN_DIR .'img/error.png'; ?>">Unexpected server response</a></i>. If you encounter the same issue, then try with different PC or uninstall the IDM app. ITS NOT A PLUGIN ISSUE !</dd>
+		<dd>- Before using a large pdf file, <a href="https://helpx.adobe.com/acrobat/using/optimizing-pdfs-acrobat-pro.html">Optimize it</a> for fast load.</dd>
+	</dl>
 	
 	
 

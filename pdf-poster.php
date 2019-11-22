@@ -1,10 +1,10 @@
 <?php 
 /*
- * Plugin Name: PDF poster free
- * Plugin URI:  http://1infosoft.com/
+ * Plugin Name: PDF Poster Free
+ * Plugin URI:  https://1infosoft.com/products/pdf-poster-demo/
  * Description: You can easily embed/ show pdf file in your wordress website using this plugin.
- * Version:     1.2
- * Author:      Abu Hayat polash
+ * Version:     1.3
+ * Author:      Abu Hayat Polash
  * Author URI:  http://abuhayatpolash.com
  * License:     GPLv3
  */
@@ -130,16 +130,17 @@ function pdfp_cpt_content_func($atts){
 	<?php if(!empty(get_post_meta($id,'pdfp_onei_pp_pgname', true))):?>File name :  <?php $url =get_post_meta($id,'meta-image', true);$name = basename($url); echo $name; ?><br/> <?php endif;?>
 
 
-	<?php if(!empty(get_post_meta($id,'pdfp_onei_pp_download_button', true))):?><a style="margin-bottom: 10px;" download href="<?php echo get_post_meta($id,'meta-image', true); ?>" class="button button-primary button-hero">Download PDF File</a><br/><?php endif;?>
+	<?php if(!empty(get_post_meta($id,'pdfp_onei_pp_download_button', true))):?><a style="margin-bottom: 10px;" download href="<?php echo get_post_meta($id,'meta-image', true); ?>"><button style="display:inline;">Download PDF File</button></a><?php endif;?>
+
 	<?php
 	$file_name=get_post_meta($id,'meta-image', true);
 	$pdf_height=get_post_meta($id,'pdfp_onei_pp_height', true);
 	$pdf_width=get_post_meta($id,'pdfp_onei_pp_width', true);
-	$pdf_download=get_post_meta($id,'pdfp_onei_pp_download_button', true);
+	$pdf_download='on';
 	$print=get_post_meta($id,'pdfp_onei_pp_print', true);
 	$openfile="false";
 
-  if (empty($pdf_height)) {$pdf_height = '1300';}
+  if (empty($pdf_height)) {$pdf_height = '1122';}
   if (empty($pdf_width)) {$pdf_width = '100%';}
   if ($pdf_download=="on") {$pdf_download='true';}else{$pdf_download='false';}
   if ($print=="on") {$print='true';}else{$print='false';}
@@ -147,7 +148,8 @@ function pdfp_cpt_content_func($atts){
   $viewer_base_url= plugins_url()."/pdf-poster/pdfjs/web/viewer.php"; $final_url = $viewer_base_url."?file=".$file_name."&download=".$pdf_download."&print=".$print."&openfile=".$openfile;
   
 	?>
-	<a href="<?php echo $final_url; ?>">View Fullscreen</a><br /><iframe width="<?php echo $pdf_width;?>" height="<?php echo $pdf_height;?>" src="<?php echo $final_url;?>"></iframe>
+	<a href="<?php echo $final_url; ?>"><button>View Fullscreen</button></a><br /><iframe width="<?php echo $pdf_width;?>" height="<?php echo $pdf_height;?>" src="<?php echo $final_url;?>"></iframe>
+
 	</div>
 <?php } else { echo "<h3>Oops ! You forgot to select a pdf file. </h3>";}?>
 
@@ -217,15 +219,16 @@ function pdfp_dashboard_widget_function() {
 
 	// Display whatever it is you want to show.
 	echo '
-<p>It is hard to continue development and support for this plugin without contributions from users like you. If you enjoy using the plugin and find it useful, please consider support by <b>DONATION</b> Or <b>BUY THE PRO VERSION (NO AD )</b> of the Plugin. Your support will help encourage and support the plugin’s continued development and better user support.</p>
-<p>You dont have to visit my store! You can buy it form HERE. Just click "I want this" button Below.</p>
-<center><a href="https://www.paypal.me/polashpiu/15usd"><img src="'.PDFP_PLUGIN_DIR.'img/donate.gif" alt="paypal" /></a></center>
+<p>It is hard to continue development and support for this plugin without contributions from users like you. If you enjoy using the plugin and find it useful, please consider support by <b>DONATION</b> or <b>BUY THE PRO VERSION (Ad Less)</b> of the Plugin. Your support will help encourage and support the plugin’s continued development and better user support.</p>
+<center>
+<a target="_blank" href="https://gum.co/wpdonate"><div><img width="200" src="'.PDFP_PLUGIN_DIR.'img/donation.png'.'" alt="Donate Now" /></div></a>
+</center>
 <br />
+
 <script src="https://gumroad.com/js/gumroad-embed.js"></script>
-<div class="gumroad-product-embed" data-gumroad-product-id="zUvK"><a href="https://gumroad.com/l/zUvK">Loading...</a></div>
+<div class="gumroad-product-embed" data-gumroad-product-id="zUvK" data-outbound-embed="true"><a href="https://gumroad.com/l/zUvK">Loading...</a></div>
 	
-	';
-}
+	';}
 add_action( 'wp_dashboard_setup', 'pdfp_add_dashboard_widgets' );
 
 /*-------------------------------------------------------------------------------*/
@@ -234,31 +237,110 @@ add_action( 'wp_dashboard_setup', 'pdfp_add_dashboard_widgets' );
 function pdfp_myplugin_add_meta_box() {
 	add_meta_box(
 		'donation',
-		__( 'BUY NOW', 'myplugin_textdomain' ),
+		__( 'Support PDF Poster', 'myplugin_textdomain' ),
 		'pdfp_callback_donation',
 		'pdfposter'
 	);	
 	add_meta_box(
 		'myplugin_sectionid',
-		__( 'Hire me to customize the plugin or other task at Upwork.', 'myplugin_textdomain' ),
-		'pdfp_myplugin_meta_box_callback',
+		__( 'Pdf Poster LightBox Addons', 'myplugin_textdomain' ),
+		'pdfp_addons_callback',
 		'pdfposter',
 		'side'
 	);
 	add_meta_box(
 		'myplugin',
-		__( 'Check Out our other services', 'myplugin_textdomain' ),
+		__( 'Please show some love', 'myplugin_textdomain' ),
 		'pdfp_callback',
 		'pdfposter',
 		'side'
 	);		
 }
 add_action( 'add_meta_boxes', 'pdfp_myplugin_add_meta_box' );
-function pdfp_callback_donation( ) {echo'<script src="https://gumroad.com/js/gumroad-embed.js"></script>
-<div class="gumroad-product-embed" data-gumroad-product-id="zUvK"><a href="https://gumroad.com/l/zUvK">Loading...</a></div>
-';};
-function pdfp_myplugin_meta_box_callback( ) {echo'<a href="https://www.upwork.com/freelancers/~01c73e1e24504a195e"><img src="'.PDFP_PLUGIN_DIR.'/img/upwork.png" ></a>';};
-function pdfp_callback( ) {echo '<a href="http://1infosoft.com"><img src="'.PDFP_PLUGIN_DIR .'/img/logo.png'.'" alt="" width="100%"/></a>
-<p>We Create Amazing WordPress Stuff, Do Web & Mobile App Development.</p>
+function pdfp_callback_donation( ) {	echo '
+<p>It is hard to continue development and support for this plugin without contributions from users like you. If you enjoy using the plugin and find it useful, please consider support by <b>DONATION</b> or <b>BUY THE PRO VERSION (Ad Less)</b> of the Plugin. Your support will help encourage and support the plugin’s continued development and better user support.</p>
 
+<center>
+<a target="_blank" href="https://gum.co/wpdonate"><div><img width="200" src="'.PDFP_PLUGIN_DIR.'img/donation.png'.'" alt="Donate Now" /></div></a>
+</center>
+<br />
+<script src="https://gumroad.com/js/gumroad-embed.js"></script>
+<div class="gumroad-product-embed" data-gumroad-product-id="zUvK" data-outbound-embed="true"><a href="https://gumroad.com/l/zUvK">Loading...</a></div>
+	
+	';};
+function pdfp_addons_callback(){echo'<a target="_blank" href="http://bit.ly/2GiuI2G"><img style="width:100%" src="'.PDFP_PLUGIN_DIR.'/img/upwork.png" ></a>
+<p>LightBox Addons enable Pdf poster to open a pdf file in a lightBox. </p>
+<table>
+	<tr>
+		<td><a class="button button-primary button-large" href="http://bit.ly/2XlTTIy" target="_blank">See Demo </a></td>
+		<td><a class="button button-primary button-large" href="http://bit.ly/2GiuI2G" target="_blank">Buy Now</a></td>
+	</tr>
+</table>
 ';};
+
+function pdfp_callback( ) {echo'
+<ul style="list-style-type: square;padding-left:10px;">
+	<li><a href="https://wordpress.org/support/plugin/pdf-poster/reviews/?filter=5#new-post" target="_blank">&#9733;&#9733;&#9733;&#9733;&#9733; Rate </a> <strong>Pdf Poster</strong> Plugin</li>
+	<li>Take a screenshot along with your name and the comment. </li>
+	<li><a href="mailto:pluginsfeedback@gmail.com">Email us</a> ( pluginsfeedback@gmail.com ) the screenshot.</li>
+	<li>You will receive a promo Code of 100% Off.</li>
+</ul>	
+ Your Review is very important to us as it helps us to grow more.</p>
+
+<p>Not happy, Sorry for that. You can request for improvement. </p>
+
+<table>
+	<tr>
+		<td><a class="button button-primary button-large" href="https://wordpress.org/support/plugin/pdf-poster/reviews/?filter=5#new-post" target="_blank">Write Review</a></td>
+		<td><a class="button button-primary button-large" href="mailto:abuhayat.du@gmail.com" target="_blank">Request Improvement</a></td>
+	</tr>
+</table>
+
+'; }
+
+
+/*
+function pdfp_callback( ) {echo'
+<p>If you like <strong>Pdf Poster</strong> Plugin, please leave us a <a href="https://wordpress.org/support/plugin/pdf-poster/reviews/?filter=5#new-post" target="_blank">&#9733;&#9733;&#9733;&#9733;&#9733; rating</a> . Your Review is very important to us as it helps us to grow more.</p>
+
+<p>Not happy, Sorry for that. You can request for improvement. </p>
+
+<table>
+	<tr>
+		<td><a class="button button-primary button-large" href="https://wordpress.org/support/plugin/html5-audio-player/reviews/?filter=5#new-post" target="_blank">Write Review</a></td>
+		<td><a class="button button-primary button-large" href="mailto:abuhayat.du@gmail.com" target="_blank">Request Improvement</a></td>
+	</tr>
+</table>
+
+'; }
+*/
+
+// Footer Review Request 
+
+add_filter( 'admin_footer_text','pdfp_admin_footer');	 
+function pdfp_admin_footer( $text ) {
+	if ( 'pdfposter' == get_post_type() ) {
+		$url = 'https://wordpress.org/support/plugin/hpdf-poster/reviews/?filter=5#new-post';
+		$text = sprintf( __( 'If you like <strong>Pdf Poster</strong> please leave us a <a href="%s" target="_blank">&#9733;&#9733;&#9733;&#9733;&#9733;</a> rating. Your Review is very important to us as it helps us to grow more. ', 'h5vp-domain' ), $url );
+	}
+
+	return $text;
+}
+
+
+// Add shortcode area 	
+
+add_action('edit_form_after_title','pdfp_shortcode_area');
+function pdfp_shortcode_area(){
+global $post;	
+if($post->post_type=='pdfposter'){
+?>	
+<div>
+	<label style="cursor: pointer;font-size: 13px; font-style: italic;" for="pdfp_shortcode">Copy this shortcode and paste it into your post, page, or text widget content:</label>
+	<span style="display: block; margin: 5px 0; background:#1e8cbe; ">
+		<input type="text" id="pdfp_shortcode" style="font-size: 12px; border: none; box-shadow: none;padding: 4px 8px; width:100%; background:transparent; color:white;"  onfocus="this.select();" readonly="readonly"  value="[pdf id=<?php echo $post->ID; ?>]" /> 
+		
+	</span>
+</div>
+ <?php   
+}}
