@@ -1,24 +1,32 @@
 <?php 
 /*
- * Plugin Name: PDF Poster Free
- * Plugin URI:  https://1infosoft.com/products/pdf-poster-demo/
- * Description: You can easily embed/ show pdf file in your wordress website using this plugin.
- * Version:     1.4
- * Author:      Abu Hayat Polash
- * Author URI:  http://abuhayatpolash.com
+ * Plugin Name: PDF Poster 
+ * Plugin URI:  https://bplugins.com/pdf-poster-pro-demo/
+ * Description: You can easily Embed pdf file in wordress post, page, widget area and theme template file. 
+ * Version:     1.5
+ * Author:      bPlugins
+ * Author URI:  https://bplugins.com
  * License:     GPLv3
- * Text Domain:  pdf-poste
- * Domain Path:  /languages
+ * Text Domain: pdf-poste
+ * Domain Path: /languages
  */
+
+/*Some Set-up*/
+define('PDFP_PLUGIN_DIR', WP_PLUGIN_URL . '/' . plugin_basename( dirname(__FILE__) ) . '/' ); 
+define('PDFP_PLUGIN_VERSION',  '1.5' ); 
 
 function pdfp_load_textdomain() {
     load_plugin_textdomain( 'pdf-poste', false, dirname( __FILE__ ) . "/languages" );
 }
 
 add_action( "plugins_loaded", 'pdfp_load_textdomain' );
-/*Some Set-up*/
-define('PDFP_PLUGIN_DIR', WP_PLUGIN_URL . '/' . plugin_basename( dirname(__FILE__) ) . '/' ); 
 
+// Load Gum.co script in 
+function pdfp_add_script_to_admin(){   
+    wp_enqueue_script( 'gum-js', PDFP_PLUGIN_DIR.'js/gumroad-embed.js', array(), PDFP_PLUGIN_VERSION );
+}
+ 
+add_action( 'admin_enqueue_scripts', 'pdfp_add_script_to_admin' );
 
 
 //Remove post update massage and link
@@ -70,7 +78,7 @@ function pdfp_create_post_type() {
 include_once('metabox/metabox-code.php');
 include_once('metabox/meta-box-class/my-meta-box-class.php');
 include_once('metabox/class-usage-demo.php');
-include_once('gutenblock/index.php');
+include_once('blocks/index.php');
 
 /*-------------------------------------------------------------------------------*/
 /*   Hide & Disabled View, Quick Edit and Preview Button
@@ -183,10 +191,12 @@ function ST4_columns_content_only_pdfposter($column_name, $post_ID) {
     }
 }
 
+
+
 /*-------------------------------------------------------------------------------*/
 // sub menu page
 /*-------------------------------------------------------------------------------*/
-add_action('admin_menu', 'pdfp_custom_submenu_page');
+/* add_action('admin_menu', 'pdfp_custom_submenu_page');
 
 function pdfp_custom_submenu_page() {
 	add_submenu_page( 'edit.php?post_type=pdfposter', 'Developer', 'Developer', 'manage_options', 'pdfp-submenu-page', 'pdfp_submenu_page_callback' );
@@ -200,14 +210,39 @@ function pdfp_submenu_page_callback() {
 		<h4>Professional Web Developer (Freelancer)</h4>
 		<h5>Web : <a href="http://abuhayatpolash.com">www.abuhayatpolash.com</h5></a>
 		<p>Hire Me : <a target="_blank" href="https://www.upwork.com/freelancers/~01c73e1e24504a195e">On Upwork.com</a>
-		Email: <a href="mailto:abuhayat.du@gmail.com">abuhayat.du@gmail.com </a>
-		<h5>Skype: ah_polash</h5> 
+		<p>Email: <a href="mailto:abuhayat.du@gmail.com">abuhayat.du@gmail.com </a></p>
+		<p>Skype: ah_polash</p> 
 		<br />
 		
 		';
 	echo '</div>';
 
+} */
+
+
+
+//Settings Sub menu 
+
+add_action('admin_menu', 'pdfp_add_custom_link_into_cpt_menu');
+function pdfp_add_custom_link_into_cpt_menu() {
+global $submenu;
+$link = 'https://bit.ly/3akaUZB';
+$submenu['edit.php?post_type=pdfposter'][] = array( 'PRO Version Demo', 'manage_options', $link, 'meta'=>'target="_blank"' );
 }
+
+function pdfp_my_custom_script() {
+    ?>
+    <script type="text/javascript">
+        jQuery(document).ready( function($) {
+            $( "ul#adminmenu a[href$='https://bit.ly/3akaUZB']" ).attr( 'target', '_blank' );
+        });
+    </script>
+    <?php
+}
+add_action( 'admin_head', 'pdfp_my_custom_script' );
+
+
+
 /*-------------------------------------------------------------------------------*/
 // Dashboard widget
 /*-------------------------------------------------------------------------------*/
@@ -233,7 +268,7 @@ function pdfp_dashboard_widget_function() {
 </center>
 <br />
 
-<script src="https://gumroad.com/js/gumroad-embed.js"></script>
+
 <div class="gumroad-product-embed" data-gumroad-product-id="zUvK" data-outbound-embed="true"><a href="https://gumroad.com/l/zUvK">Loading...</a></div>
 	
 	';}
@@ -272,7 +307,7 @@ function pdfp_callback_donation( ) {	echo '
 <a target="_blank" href="https://gum.co/wpdonate"><div><img width="200" src="'.PDFP_PLUGIN_DIR.'img/donation.png'.'" alt="Donate Now" /></div></a>
 </center>
 <br />
-<script src="https://gumroad.com/js/gumroad-embed.js"></script>
+
 <div class="gumroad-product-embed" data-gumroad-product-id="zUvK" data-outbound-embed="true"><a href="https://gumroad.com/l/zUvK">Loading...</a></div>
 	
 	';};
