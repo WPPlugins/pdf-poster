@@ -3,12 +3,19 @@
  * Plugin Name: PDF Poster Free
  * Plugin URI:  https://1infosoft.com/products/pdf-poster-demo/
  * Description: You can easily embed/ show pdf file in your wordress website using this plugin.
- * Version:     1.3
+ * Version:     1.4
  * Author:      Abu Hayat Polash
  * Author URI:  http://abuhayatpolash.com
  * License:     GPLv3
+ * Text Domain:  pdf-poste
+ * Domain Path:  /languages
  */
- 
+
+function pdfp_load_textdomain() {
+    load_plugin_textdomain( 'pdf-poste', false, dirname( __FILE__ ) . "/languages" );
+}
+
+add_action( "plugins_loaded", 'pdfp_load_textdomain' );
 /*Some Set-up*/
 define('PDFP_PLUGIN_DIR', WP_PLUGIN_URL . '/' . plugin_basename( dirname(__FILE__) ) . '/' ); 
 
@@ -45,6 +52,7 @@ function pdfp_create_post_type() {
 				'show_ui' => true, 									
 				'publicly_queryable' => true,
 				'exclude_from_search' => true,
+				'show_in_rest' => true,
 				'menu_position' => 14,
 				'menu_icon' =>PDFP_PLUGIN_DIR .'/img/icn.png',
 				'has_archive' => false,
@@ -62,7 +70,7 @@ function pdfp_create_post_type() {
 include_once('metabox/metabox-code.php');
 include_once('metabox/meta-box-class/my-meta-box-class.php');
 include_once('metabox/class-usage-demo.php');
-//include_once('tinymce/ewic-tinymce.php');
+include_once('gutenblock/index.php');
 
 /*-------------------------------------------------------------------------------*/
 /*   Hide & Disabled View, Quick Edit and Preview Button
@@ -191,7 +199,7 @@ function pdfp_submenu_page_callback() {
 		<h2>Md Abu hayat polash</h2>
 		<h4>Professional Web Developer (Freelancer)</h4>
 		<h5>Web : <a href="http://abuhayatpolash.com">www.abuhayatpolash.com</h5></a>
-		<h5>Hire Me : <a href="http://fiverr.com/abuhayat">www.fiverr.com/abuhayat</h5></a>
+		<p>Hire Me : <a target="_blank" href="https://www.upwork.com/freelancers/~01c73e1e24504a195e">On Upwork.com</a>
 		Email: <a href="mailto:abuhayat.du@gmail.com">abuhayat.du@gmail.com </a>
 		<h5>Skype: ah_polash</h5> 
 		<br />

@@ -1,9 +1,10 @@
-=== PDF Poster - Embed pdf file in Wordpress -Pdf Viewer ===
-Tags:PDF Embedder,embed pdf,pdf viewer, pdf, pdf plugin, document, pdf file embeder, pdf embeder, document embeder, embed document, publish document, post pdf file, post pdf, post document, embed file, embed object, pdf document, pdfjs, pdf.js, pdf embeder
+=== PDF Poster - PDF Embedder Plugin for Wordpress ===
+Contributors: abuhayat
+Tags: PDF Embedder, embed pdf, pdf viewer, pdf, pdf plugin, document, google
 Donate link: https://gum.co/wpdonate
-Requires at least: 3.0.1
-Tested up to: 5.2.4
-Stable tag: 1.3
+Requires at least: 3.1
+Tested up to: 5.4
+Stable tag: 1.4
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -14,7 +15,25 @@ Embed/post Pdf files in your wordpress website/blog. Very easy to use, user frie
 Pdf poster is a awesome plugin which you can use to display /embed a pdf file in your wordpress website/blog easily. 
 
 
-Wanna see how it works? [Click Here To see demo ](http://1infosoft.com/products/pdf-poster-demo/ "See demo")  
+Wanna see how it works? [Click Here To see demo ](http://1infosoft.com/products/pdf-poster-demo/ "See demo") 
+
+= How to use  =
+- After install you can see a sidebar menu in the dashboare called "PDF Poster"
+- Add one or more Document from there. 
+- You will get Shortcode for every PDF In The Editor Screen and PDF Lists.
+- Copy Shortcode 
+- Past the shortcode in post, page, widget areas To publish them. if you want to publish a player in template file use <?php echo do_shortcode('PLAYER_SHORTCODE') ?>
+- Enjoy !
+
+= Gutenberg Block =
+- This plugin add a Gutenberg Block Called PDF Poster Under Common Category 
+- Go to your WordPress Admin interface and open a post or page editor.
+- Click the plus button in the top left corner or in the body of the post/page.
+- Search or See in Common Block Category and select PDF Poster.
+- Click the Icon to add it.
+- Select A PDF  
+- Publish and Enjoy ! 
+
 
 = Pro version features = 
 
@@ -84,3 +103,5 @@ No, you only can embed pdf file.
 
 = 1.3 =
 * Fix an issue  
+= 1.4 =
+* Add support for Gutenberg Block
