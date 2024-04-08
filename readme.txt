@@ -3,19 +3,21 @@ Contributors: bplugins, shehabulislam
 Tags: PDF Embedder, embed pdf, pdf viewer, pdf, pdf plugin, document, google
 Donate link: https://gum.co/wpdonate/
 Requires at least: 5.0
-Tested up to: 5.8
-Stable tag: 2.0.6
+Tested up to: 5.9
+Stable tag: 2.0.8
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
-Embed PDF files in posts, pages, widget areas, page blocks and theme templates. Very easy to use, user friendly & very liteweight plugin. Gutenberg PDF Viewer Block Available
+Embed PDF files in posts, pages, widget areas, page blocks and theme templates. Very easy to use, user-friendly & very liteweight plugin. Gutenberg PDF Viewer Block Available
 
 == Description ==
 
-Embed PDF files in posts, pages, widget areas, page blocks and theme templates. Very easy to use, user friendly & very liteweight plugin. Gutenberg PDF Viewer Block Available
+Embed PDF files in posts, pages, widget areas, page blocks and theme templates. Very easy to use, user-friendly & very liteweight plugin. Gutenberg PDF Viewer Block Available
 
-== Demo==
-[Click Here To see demo ](http://pdfposter.com "See Demo") 
+== Demos ==
+
+**[See Live Demo](http://pdfposter.com "Demo")** 
+**[Buy The Pro](https://pdfposter.com/buy-now "Buy Pro version")** 
 
 = How to Use ? =
 See, How easy Pdf Poster to use ! 
@@ -115,6 +117,13 @@ If you find a conflict between our plugin and a third-party plugin, please let u
 4. Full Screen preview 
 
 == Changelog ==
+
+= 2.0.8 - 1/26/2022=
+* Fixed Responsive issue
+
+
+= 2.0.7 =
+* Forbidden issue fixed
 
 = 2.0.6 = 
 * Disable Gutenberg as default shortcode generator
