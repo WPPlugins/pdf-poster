@@ -26,7 +26,8 @@ class DefaultArgs{
             'width' => '100%',
             'classes' => '',
             'showName' => false,
-            'print' => false
+            'print' => false,
+            'fullscreenButtonText' => 'View Fullscreen',
         );
 
         $default = [

@@ -33,7 +33,8 @@ class AnalogSystem{
             'width' => $width['width'].$width['unit'],
             'classes' => '',
             'showName' => self::GPM($id, 'show_filename', false, true),
-            'print' => self::GPM($id, 'print', false, 'false') == '1' ? 'true' : false
+            'print' => self::GPM($id, 'print', false, 'false') == '1' ? 'true' : false,
+            'fullscreenButtonText' => self::GPM($id, 'fullscreen_btn_text', 'View Fullscreen')
         );
 
         return [

@@ -32,9 +32,10 @@ class PDFTemplate{
                 <?php if($t['showName']): ?>
                     <p>File name :  <?php echo esc_html(basename($t['file']));?></p>
                 <?php endif;?>
-	            <p><a class="fullscreenBtn" href="<?php echo esc_url($final_url); ?>"><button>View Fullscreen</button></a></p>
+	            <p><a class="fullscreenBtn" href="<?php echo esc_url($final_url); ?>"><button><?php echo esc_html($t['fullscreenButtonText']) ?></button></a></p>
             </div>
             <div class="iframe_wrapper">
+                <span class="close">&times;</span>
                 <iframe loading="lazy" width="<?php echo esc_attr($t['width']) ;?>" height="<?php echo esc_attr($t['height']) ;?>" src="<?php echo esc_url($final_url);?>"></iframe>
             </div>
 	    </div>
@@ -52,7 +53,8 @@ class PDFTemplate{
 
     public static function renderStyle($template){
         $id = self::$uniqid;
-        self::addStyle("#$id iframe", ['width' => $template['width']]);      
+        self::addStyle("#$id .iframe_wrapper", ['width' => $template['width']]);      
+        self::addStyle("#$id .iframe_wrapper", ['height' => $template['height']]);      
 
         $output = '';
         foreach(self::$styles as $selector => $style){

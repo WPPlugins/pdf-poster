@@ -3,8 +3,8 @@ Contributors: bplugins, shehabulislam
 Tags: PDF Embedder, embed pdf, pdf viewer, pdf, pdf plugin, document, google
 Donate link: https://www.buymeacoffee.com/abuhayat/
 Requires at least: 5.1
-Tested up to: 6.3.1
-Stable tag: 2.0.11
+Tested up to: 6.4
+Stable tag: 2.1.12
 Requires PHP: 7.1
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -116,6 +116,9 @@ If you find a conflict between our plugin and a third-party plugin, please let u
 4. Full Screen preview 
 
 == Changelog ==
+
+= 2.1.12 - 17 Sep, 2023 =
+* Fixed SSL issue
 
 = 2.0.10 - 4/5/2022 =
 * solved - "Oops! You forgot to select a pdf file."

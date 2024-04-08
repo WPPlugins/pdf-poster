@@ -26,7 +26,7 @@
             $config_file = plugin_dir_path( $this->__FILE__ ).'bsdk_config.json';
 
             if($config){
-                $this->config = (object) wp_parse_args(json_decode(json_encode($config)), WP_B__CONFIG);
+                $this->config = (object) wp_parse_args($config, WP_B__CONFIG);
             }elseif(file_exists($config_file)){
                 $this->config =  (object) wp_parse_args(json_decode(file_get_contents($config_file)), WP_B__CONFIG);
             }else {

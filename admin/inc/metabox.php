@@ -58,6 +58,12 @@ if (class_exists('CSF'))
         'default' =>true,
         'desc' => 'Check if you want to show the file name in the top of the viewer.'
       ),
+      array(
+        'id' => 'fullscreen_btn_text',
+        'title' => 'Fullscreen Button Text',
+        'type' => 'text',
+        'default' => 'View Fullscreen',
+      ),
     )
     ) );
 

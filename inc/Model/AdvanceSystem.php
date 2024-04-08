@@ -36,7 +36,9 @@ class AdvanceSystem{
             'width' => self::i($block, 'width', '', '100%'),
             'classes' => '',
             'showName' => self::i($block, 'showName', '', false),
-            'print' => self::i($block, 'print', '', false) == true ? 'true' : 'false'
+            'print' => self::i($block, 'print', '', false) == true ? 'true' : 'false',
+            'fullscreenButton' => self::i($block, 'fullscreenButton', '', true),
+            'fullscreenButtonText' => self::i($block, 'fullscreenButtonText', '', 'View Fullscreen')
         );
 
         $result = [
