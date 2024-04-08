@@ -14,8 +14,8 @@ if ( ! class_exists( 'CSF_Taxonomy_Options' ) ) {
     public $unique      = '';
     public $taxonomy    = '';
     public $abstract    = 'taxonomy';
-    public $pre_fields  = array();
     public $sections    = array();
+    public $pre_fields  = array();
     public $taxonomies  = array();
     public $args        = array(
       'taxonomy'        => 'category',
@@ -38,7 +38,7 @@ if ( ! class_exists( 'CSF_Taxonomy_Options' ) ) {
       $this->pre_fields = $this->pre_fields( $this->sections );
 
       if ( ! empty( $this->taxonomies ) && in_array( $this->taxonomy, $this->taxonomies ) ) {
-        add_action( 'admin_init', array( &$this, 'add_taxonomy_options' ) );
+        add_action( 'admin_init', array( $this, 'add_taxonomy_options' ) );
       }
 
       // wp enqeueu for typography and output css
@@ -51,30 +51,14 @@ if ( ! class_exists( 'CSF_Taxonomy_Options' ) ) {
       return new self( $key, $params );
     }
 
-    public function pre_fields( $sections ) {
-
-      $result  = array();
-
-      foreach ( $sections as $key => $section ) {
-        if ( ! empty( $section['fields'] ) ) {
-          foreach ( $section['fields'] as $field ) {
-            $result[] = $field;
-          }
-        }
-      }
-
-      return $result;
-
-    }
-
     // add taxonomy add/edit fields
     public function add_taxonomy_options() {
 
-      add_action( $this->taxonomy .'_add_form_fields', array( &$this, 'render_taxonomy_form_fields' ) );
-      add_action( $this->taxonomy .'_edit_form', array( &$this, 'render_taxonomy_form_fields' ) );
+      add_action( $this->taxonomy .'_add_form_fields', array( $this, 'render_taxonomy_form_fields' ) );
+      add_action( $this->taxonomy .'_edit_form', array( $this, 'render_taxonomy_form_fields' ) );
 
-      add_action( 'created_'. $this->taxonomy, array( &$this, 'save_taxonomy' ) );
-      add_action( 'edited_'. $this->taxonomy, array( &$this, 'save_taxonomy' ) );
+      add_action( 'created_'. $this->taxonomy, array( $this, 'save_taxonomy' ) );
+      add_action( 'edited_'. $this->taxonomy, array( $this, 'save_taxonomy' ) );
 
     }
 
@@ -141,6 +125,7 @@ if ( ! class_exists( 'CSF_Taxonomy_Options' ) ) {
           $section_title = ( ! empty( $section['title'] ) ) ? $section['title'] : '';
 
           echo ( $section_title || $section_icon ) ? '<div class="csf-section-title"><h3>'. $section_icon . $section_title .'</h3></div>' : '';
+          echo ( ! empty( $section['description'] ) ) ? '<div class="csf-field csf-section-description">'. $section['description'] .'</div>' : '';
 
           if ( ! empty( $section['fields'] ) ) {
             foreach ( $section['fields'] as $field ) {
@@ -249,8 +234,10 @@ if ( ! class_exists( 'CSF_Taxonomy_Options' ) ) {
       if ( empty( $data ) ) {
 
         if ( $this->args['data_type'] !== 'serialize' ) {
-          foreach ( $data as $key => $value ) {
-            delete_term_meta( $term_id, $key );
+          foreach ( $this->pre_fields as $field ) {
+            if ( ! empty( $field['id'] ) ) {
+              delete_term_meta( $term_id, $field['id'] );
+            }
           }
         } else {
           delete_term_meta( $term_id, $this->unique );

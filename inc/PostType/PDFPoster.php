@@ -1,7 +1,7 @@
 <?php
-namespace PDP\PostType;
+namespace PDFPro\PostType;
 
-class Podcast{
+class PDFPoster{
     protected static $_instance = null;
     protected $post_type = 'pdfposter';
 
@@ -23,6 +23,9 @@ class Podcast{
             
             add_filter( 'filter_block_editor_meta_boxes', [$this, 'remove_metabox'] );
             add_action('use_block_editor_for_post', [$this, 'forceGutenberg'], 10, 2);
+
+            add_action( 'add_meta_boxes', [$this, 'myplugin_add_meta_box'] );
+            
         }
     }
 
@@ -44,32 +47,32 @@ class Podcast{
         register_post_type( 'pdfposter',
             array(
                 'labels' => array(
-                    'name' => __( 'PDF Poster'),
-                    'singular_name' => __( 'Pdf Poster' ),
-                    'add_new' => __( 'Add New Pdf' ),
-                    'add_new_item' => __( 'Add New Pdf' ),
-                    'edit_item' => __( 'Edit' ),
-                    'new_item' => __( 'New Pdf' ),
-                    'view_item' => __( 'View Pdf' ),
-                    'search_items'       => __( 'Search Pdf'),
-                    'not_found' => __( 'Sorry, we couldn\'t find the Pdf file you are looking for.' )
+                    'name' => __( 'PDF Poster', 'pdfp'),
+                    'singular_name' => __( 'Pdf Poster' , 'pdfp'),
+                    'add_new' => __( 'Add New Pdf' , 'pdfp'),
+                    'add_new_item' => __( 'Add New Pdf', 'pdfp' ),
+                    'edit_item' => __( 'Edit', 'pdfp' ),
+                    'new_item' => __( 'New Pdf', 'pdfp' ),
+                    'view_item' => __( 'View Pdf', 'pdfp' ),
+                    'search_items'       => __( 'Search Pdf', 'pdfp'),
+                    'not_found' => __( 'Sorry, we couldn\'t find the Pdf file you are looking for.', 'pdfp' )
                 ),
-                'public' => false,
-                'show_ui' => true, 									
-                // 'publicly_queryable' => true,
-                // 'exclude_from_search' => true,
-                'show_in_rest' => true,
-                'menu_position' => 14,
-                'menu_icon' =>PDFP_PLUGIN_DIR .'/img/icn.png',
-                'has_archive' => false,
-                'hierarchical' => false,
-                'capability_type' => 'post',
-                'rewrite' => array( 'slug' => 'pdfposter' ),
-                'supports' => array( 'title', 'editor' ),
-                'template' => [
+            'public' => false,
+            'show_ui' => true, 									
+            // 'publicly_queryable' => true,
+            // 'exclude_from_search' => true,
+            'show_in_rest' => true,
+            'menu_position' => 14,
+            'menu_icon' =>PDFPRO_PLUGIN_DIR .'/img/icn.png',
+            'has_archive' => false,
+            'hierarchical' => false,
+            'capability_type' => 'post',
+            'rewrite' => array( 'slug' => 'pdfposter' ),
+            'supports' => array( 'title', 'editor' ),
+            'template' => [
                     ['pdfp/pdfposter']
                 ],
-                'template_lock' => 'all'
+            'template_lock' => 'all',
             )
 		);
 						
@@ -78,7 +81,7 @@ class Podcast{
             // 'show_in_rest' => true,
             // 'supports' => array('title', 'editor'),
             // 'template' => [
-            //     ['pdp/podcast']
+            //     ['pdfp/podcast']
             // ],
             // 'template_lock' => 'all',
     }
@@ -101,7 +104,7 @@ class Podcast{
         ?>	
         <div class="pdfp_playlist_shortcode">
                 <div class="shortcode-heading">
-                    <div class="icon"><span class="dashicons dashicons-pdf"></span> <?php _e("WP Podcast", "pdfp") ?></div>
+                    <div class="icon"><span class="dashicons dashicons-pdf"></span> <?php _e("PDF Poster", "pdfp") ?></div>
                     <div class="text"> <a href="https://bplugins.com/support/" target="_blank"><?php _e("Supports", "pdfp") ?></a></div>
                 </div>
                 <div class="shortcode-left">
@@ -116,8 +119,6 @@ class Podcast{
                     ?&gt;</div>
                 </div>
             </div>
-            
-        <h2 style="margin: 10px 0 0; font-size: 20px;"><?php esc_html_e('You can enable Gutenberg shortcode generator from PDF Poster -> Settings', 'pdfp') ?></h2>
         <?php   
         }
     }
@@ -126,6 +127,7 @@ class Podcast{
     function pdfp_columns_head_only_podcast($defaults) {
         unset($defaults['date']);
         $defaults['shortcode'] = 'ShortCode';
+        $defaults['raw_shortCode'] = esc_html__('ShortCode For Raw PDF View', 'pdfp');
         $defaults['date'] = 'Date';
         return $defaults;
     }
@@ -134,10 +136,14 @@ class Podcast{
         if ($column_name == 'shortcode') {
             echo '<div class="pdfp_front_shortcode"><input style="text-align: center; border: none; outline: none; background-color: #1e8cbe; color: #fff; padding: 4px 10px; border-radius: 3px;" value="[pdf id='. esc_attr($post_ID) . ']" ><span class="htooltip">Copy To Clipboard</span></div>';
         }
+        if ($column_name == 'raw_shortCode') {
+            // show content of 'directors_name' column
+            echo '<div class="pdfp_front_shortcode"><input style="text-align: center; border: none; outline: none; background-color: #1e8cbe; color: #fff; padding: 4px 10px; border-radius: 3px;" value="[raw_pdf id='. esc_attr($post_ID) . ']" ><span class="htooltip">Copy To Clipboard</span></div>';
+        }
     }
     
     function pdfp_updated_messages( $messages ) {
-        $messages[$this->post_type][1] = __('updated ');
+        $messages[$this->post_type][1] = __('Player updated ');
         return $messages;
     }
 
@@ -167,7 +173,12 @@ class Podcast{
 
     public function forceGutenberg($use, $post)
     {
-        $gutenberg = (boolean) get_option('pdfp_gutenberg_enable', false);
+        $option = get_option('fpdf_option', []);
+        if(isset($option['pdfp_gutenberg_enable'])){
+            $gutenberg = (boolean) $option['pdfp_gutenberg_enable'];
+        }else {
+            $gutenberg = (boolean) get_option('pdfp_gutenberg_enable', false);
+        }
         $isGutenberg = (boolean) get_post_meta($post->ID, 'isGutenberg', true);
         $pluginUpdated = 1630223686;
         $publishDate = get_the_date('U', $post);
@@ -206,6 +217,26 @@ class Podcast{
         return $translation;
     }
 
-}
-Podcast::instance();
+    /**
+     * register metabox
+     */
+    function myplugin_add_meta_box() {
+        add_meta_box(
+            'Shortcode',
+            __( 'New Feature ! Quick Embed', 'ytp' ),
+            [$this, 'pdfp_pro_shortcode_wid'],
+            'pdfposter',
+            'side',
+            'default'
+        );
+    }
 
+    function pdfp_pro_shortcode_wid(){
+        $shortcode="[pdf_embed url='your_file_url']";
+        echo 'Now you can embed pdf without listing ! just use the Embed shortCode below, and start saving your time.';
+        echo '<br/><br/><input type="text" style="font-size: 12px; border: none; box-shadow: none; padding: 4px 8px; width:100%; background:#1e8cbe; color:white;"  onfocus="this.select();" readonly="readonly"  value="'.esc_attr($shortcode).'" /><br/><br/>';
+        echo '<p><a class="button button-primary button-large" href="options-general.php?page=pdf_poster_settings" target="_blank">ShortCode Global Settings</a></p>';
+    }
+
+    
+}

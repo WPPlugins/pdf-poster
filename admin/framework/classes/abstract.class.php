@@ -17,7 +17,8 @@ if ( ! class_exists( 'CSF_Abstract' ) ) {
 
       // Collect output css and typography
       if ( ! empty( $this->args['output_css'] ) || ! empty( $this->args['enqueue_webfont'] ) ) {
-        add_action( 'wp_enqueue_scripts', array( &$this, 'collect_output_css_and_typography' ), 10 );
+        add_action( 'wp_enqueue_scripts', array( $this, 'collect_output_css_and_typography' ), 10 );
+        CSF::$css = apply_filters( "csf_{$this->unique}_output_css", CSF::$css, $this );
       }
 
     }
@@ -125,6 +126,68 @@ if ( ! class_exists( 'CSF_Abstract' ) ) {
 
       }
 
+    }
+
+    public function pre_tabs( $sections ) {
+
+      $count   = 100;
+      $result  = array();
+      $parents = array();
+
+      foreach ( $sections as $key => $section ) {
+        if ( ! empty( $section['parent'] ) ) {
+          $section['priority'] = ( isset( $section['priority'] ) ) ? $section['priority'] : $count;
+          $parents[$section['parent']][] = $section;
+          unset( $sections[$key] );
+        }
+        $count++;
+      }
+
+      foreach ( $sections as $key => $section ) {
+        $section['priority'] = ( isset( $section['priority'] ) ) ? $section['priority'] : $count;
+        if ( ! empty( $section['id'] ) && ! empty( $parents[$section['id']] ) ) {
+          $section['subs'] = wp_list_sort( $parents[$section['id']], array( 'priority' => 'ASC' ), 'ASC', true );
+        }
+        $result[] = $section;
+        $count++;
+      }
+
+      return wp_list_sort( $result, array( 'priority' => 'ASC' ), 'ASC', true );
+
+    }
+
+    public function pre_sections( $sections ) {
+
+      $result = array();
+
+      foreach ( $this->pre_tabs( $sections ) as $section ) {
+        if ( ! empty( $section['subs'] ) ) {
+          foreach ( $section['subs'] as $sub ) {
+            $sub['ptitle'] = ( ! empty( $section['title'] ) ) ? $section['title'] : '';
+            $result[] = $sub;
+          }
+        }
+        if ( empty( $section['subs'] ) ) {
+          $result[] = $section;
+        }
+      }
+
+      return $result;
+    }
+
+    public function pre_fields( $sections ) {
+
+      $result = array();
+
+      foreach ( $sections as $key => $section ) {
+        if ( ! empty( $section['fields'] ) ) {
+          foreach ( $section['fields'] as $field ) {
+            $result[] = $field;
+          }
+        }
+      }
+
+      return $result;
     }
 
   }

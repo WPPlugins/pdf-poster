@@ -1,19 +1,20 @@
 <?php
-namespace PDFP\Block;
+namespace PDFPro\Block;
 if(!defined('ABSPATH')) {
     return;
 }
-use PDFP\Helper\DefaultArgs;
-use PDFP\Model\AdvanceSystem;
-use PDFP\Services\PDFTemplate;
+use PDFPro\Helper\DefaultArgs;
+use PDFPro\Helper\Pipe;
+use PDFPro\Model\AdvanceSystem;
+use PDFPro\Services\PDFTemplate;
 
 
 class RegisterBlock{
     protected static $_instance = null;
 
     function __construct(){
-        // add_action('init', [$this, 'enqueue_block_css_js']);
         add_action('init', [$this, 'enqueue_script']);
+        add_action('wp_ajax_block_validator', [$this, 'block_validator']);
     }
 
      /**
@@ -27,18 +28,18 @@ class RegisterBlock{
     }
 
     function enqueue_script(){
-        wp_register_script(	'pdfp-editor', PDFP_PLUGIN_DIR.'dist/editor.js', array( 'wp-blocks', 'wp-i18n', 'wp-element', 'wp-editor', 'jquery'  ), PDFP_PLUGIN_VERSION, true );
+        wp_register_script(	'pdfp-editor', PDFPRO_PLUGIN_DIR.'dist/editor.js', array( 'wp-blocks', 'wp-i18n', 'wp-element', 'wp-editor', 'jquery'  ), PDFPRO_VER, true );
 
-        // wp_register_script( 'pdp-public', PDP_PLUGIN_DIR. 'dist/public.js' , array('jquery', 'bplugins-plyrio', 'pdp-social', 'bplugins-font-awesome'), PDP_VER, true );
+        wp_register_style( 'pdfp-editor', PDFPRO_PLUGIN_DIR. 'dist/editor.css' , array(), PDFPRO_VER );
 
-        wp_register_style( 'pdfp-editor', PDFP_PLUGIN_DIR. 'dist/editor.css' , array(), PDFP_PLUGIN_VERSION );
-
-        register_block_type('pdfp/pdfposter', array(
+        register_block_type(PDFPRO_PATH.'blocks/pdfposter',  array(
             'editor_script' => 'pdfp-editor',
             'editor_style' => 'pdfp-editor',
-            // 'script' => 'pdp-public',
-            // 'style' => 'pdp-public',
-            'render_callback' => [$this, 'render_callback_video']
+            'render_callback' => function($atts){
+                // return 'notghin to thide';
+                $data = DefaultArgs::parseArgs(AdvanceSystem::getData($atts));
+                return PDFTemplate::html($data);
+            }
         ));
 
     
@@ -56,16 +57,26 @@ class RegisterBlock{
             }
         ));
 
+        global $pdfp_bs;
+
         wp_localize_script('pdfp-editor', 'pdfp', [
             'siteUrl' => home_url(),
-            'placeholder' => PDFP_PLUGIN_DIR.'img/placeholder.pdf'
+            'dir' => PDFPRO_PLUGIN_DIR,
+            'pipe' => pdfp_fs()->can_use_premium_code(),
+            'placeholder' => PDFPRO_PLUGIN_DIR.'img/placeholder.pdf',
+            'ajax_url' => admin_url('admin-ajax.php'),
+            'nonce' => wp_create_nonce('wp_ajax')
         ]);
+
+        load_plugin_textdomain( 'pdfp', false, dirname( plugin_basename( __FILE__ ) ) . '/i18n' );
+        wp_set_script_translations( 'pdfp-editor', 'pdfp', plugin_dir_path( __FILE__ ) . '/i18n' );
     }
 
-    public function render_callback_video($atts, $content){
-        $data = DefaultArgs::parseArgs(AdvanceSystem::getData($atts));
-        return PDFTemplate::html($data);
+
+    function block_validator(){
+        // if()
     }
+
 
 }
 

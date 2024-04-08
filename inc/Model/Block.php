@@ -1,12 +1,14 @@
 <?php
-namespace PDFP\Model;
+namespace PDFPro\Model;
 
 class Block{
 
     public static function get($id){
         $content_post = get_post($id);
-        $content = $content_post->post_content;
-        return $content;
+        if(isset($content_post->post_content)){
+            return $content_post->post_content;
+        }
+        return false;
     }
 
     public static function getBlock($id){

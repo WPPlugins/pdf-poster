@@ -1,5 +1,5 @@
 <?php
-namespace PDFP\Helper;
+namespace PDFPro\Helper;
 
 class DefaultArgs{
 
@@ -17,17 +17,42 @@ class DefaultArgs{
         $options = [];
 
         $infos = [
-            
+            'protect' => false,
+            'alert' => false,
+            'adobeOptions' => []
         ];
 
         $template = array(
+            'classes' => '',
+            'title' => '',
+            'titleFontSize' => '16px',
             'file' => '',
             'height' => '1122px',
             'width' => '100%',
-            'classes' => '',
-            'showName' => false,
+            'onlyPDF' => false,
             'print' => false,
+            'defaultBrowser' => false,
+            'adobeEmbedder' => false,
+            'showName' => false,
+            'raw' => false,
+            'downloadButton' => false,
+            'downloadButtonText' => 'Download File',
+            'fullscreenButton' => false,
             'fullscreenButtonText' => 'View Fullscreen',
+            'newWindow' => false,
+            'protect' => false,
+            'thumbMenu' => false,
+            'sidebarOpen' => false,
+            'initialPage' => 0,
+            'download' => 'false',
+            'lastVersion' => false,
+            'hrscroll' => false,
+            'zoomLevel' => 'auto',
+            'align' => '',
+            'CSS' => '',
+            'uniqueId' => '',
+            'popupBtnText' => '',
+            'embedMode' => false
         );
 
         $default = [
@@ -39,12 +64,4 @@ class DefaultArgs{
         return $default;
     }
 
-    // public static function brandColor(){
-    //     $brandColor = get_option('h5vp_option', ['h5vp_player_primary_color' => '#1ABAFF' ]);
-    //     if(isset($brandColor['h5vp_player_primary_color']) && !empty($brandColor['h5vp_player_primary_color'])){
-    //         return $brandColor['h5vp_player_primary_color'];
-    //     }else {
-    //         return '#1ABAFF';
-    //     }
-    // }
 }

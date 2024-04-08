@@ -1,10 +1,10 @@
 === PDF Poster - PDF Embedder Plugin for WordPress ===
-Contributors: bplugins, shehabulislam
+Contributors: bplugins, shehabulislam, freemius
 Tags: PDF Embedder, embed pdf, pdf viewer, pdf, pdf plugin, document, google
 Donate link: https://www.buymeacoffee.com/abuhayat/
-Requires at least: 5.1
-Tested up to: 6.4
-Stable tag: 2.1.12
+Requires at least: 5.0
+Tested up to: 6.4.2
+Stable tag: 2.1.18
 Requires PHP: 7.1
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -18,7 +18,7 @@ Embed PDF files in posts, pages, widget areas, page blocks and theme templates. 
 **[See Live Demo](https://bplugins.com/products/pdf-poster/#demos "Demo")** 
 **[Buy The Pro](https://bplugins.com/products/pdf-poster/#pricing "Buy Pro version")** 
 
-= How to Use ? =
+= How to Use? =
 See, How easy Pdf Poster to use ! 
 
 https://www.youtube.com/watch?v=PcYaAw7gX7w
@@ -116,6 +116,21 @@ If you find a conflict between our plugin and a third-party plugin, please let u
 4. Full Screen preview 
 
 == Changelog ==
+
+= 2.1.18 - 21 Dec, 2023 =
+* Improved: Security
+
+= 2.1.17 - 4 Dec, 2023 =
+* Removed Ads
+
+= 2.1.16 - 28 Nov, 2023 =
+* Fixed: Can't Edit Newsletter
+
+= 2.1.15 - 24 Nov, 2023 =
+* Fixed: Removed admin ber add
+
+= 2.1.14 - 24 Nov, 2023 =
+* Fixed: Sidebar open all time
 
 = 2.1.12 - 17 Sep, 2023 =
 * Fixed SSL issue
