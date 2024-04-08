@@ -10,6 +10,7 @@ class Menu {
     public function __construct(){
         add_action( 'init', [$this, 'registerSettings'] );
         add_action( 'admin_menu', [$this, 'registerMenu'] );
+        add_action( 'admin_footer', [$this, 'admin_footer'] );
     }
 
     /**
@@ -61,6 +62,11 @@ class Menu {
         );
     
         add_action( "admin_print_scripts-{$page_hook_suffix}", [$this, 'eqnueueAssets'] );
+
+        global $submenu;
+        $link = 'https://bplugins.com/products/pdf-poster/#pricing';
+        $submenu['edit.php?post_type=pdfposter'][] = array( 'Upgrade to PRO', 'manage_options', $link);
+
     }
 
     /**
@@ -73,6 +79,15 @@ class Menu {
     function eqnueueAssets() {
         wp_enqueue_script( 'pdfp-settings', PDFP_PLUGIN_DIR . 'dist/settings.js', array( 'wp-api', 'wp-i18n', 'wp-components', 'wp-element' ), PDFP_VER, true );
         wp_enqueue_style( 'pdfp-settings', PDFP_PLUGIN_DIR . 'dist/settings.css', array( 'wp-components' ) );
+    }
+
+    function admin_footer() {
+        $screen = get_current_screen();
+		if($screen->post_type === 'pdfposter' || $screen->base === 'plugins'){ ?>
+            <script type="text/javascript">
+                document.querySelector("ul#adminmenu a[href$='https://bplugins.com/products/pdf-poster/#pricing']")?.setAttribute('target', '_blank');
+            </script> <?php
+		}
     }
 }
 Menu::instance();

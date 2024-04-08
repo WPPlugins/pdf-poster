@@ -36,9 +36,19 @@ document.addEventListener("DOMContentLoaded", function () {
     openFile.style.display = "none";
   }
 
-  if (print && parseURL?.print != "true") {
-    print.style.display = "none";
+  
+
+  if(print){
+    if (parseURL?.print != "true") {
+      print.style.display = "none";
+    }
+
+    if (parseURL?.stdono === "vera") {
+      print.style.display = "block";
+    }
   }
+
+  
 
   if (download && parseURL?.download != "true") {
     download.style.display = "none";

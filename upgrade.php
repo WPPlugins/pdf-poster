@@ -1,4 +1,5 @@
 <?php 
+// require_once(__DIR__.'/inc/Base/Activate.php');
 require_once(__DIR__.'/inc/PostType/PDFPoster.php');
 require_once(__DIR__.'/inc/Model/Block.php');
 require_once(__DIR__.'/inc/Model/EnqueueAssets.php');

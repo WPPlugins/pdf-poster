@@ -1,5 +1,5 @@
 <?php
-namespace H5APPlayer\Model;
+namespace PDFP\Model;
 
 class GlobalChanges{
     protected static $_instance = null;
@@ -11,6 +11,18 @@ class GlobalChanges{
         add_action( 'admin_menu', [$this, 'pdfp_add_custom_link_into_cpt_menu'] );
         add_action( 'admin_head', [$this, 'pdfp_my_custom_script'] );
         add_filter( 'admin_footer_text', [$this, 'pdfp_admin_footer']);	
+        if(is_admin()){
+            add_action('admin_footer', [$this, 'admin_footer']);
+        }
+    }
+
+    function admin_footer() {
+        $screen = get_current_screen();
+		if($screen->post_type === 'pdfposter' || $screen->base === 'plugins'){ ?>
+            <script type="text/javascript">
+                document.querySelector("ul#adminmenu a[href$='https://bplugins.com/products/pdf-poster/#pricing']")?.setAttribute('target', '_blank');
+            </script> <?php
+		}
     }
 
     /**
@@ -25,10 +37,9 @@ class GlobalChanges{
 
     function pdfp_add_custom_link_into_cpt_menu() {
         global $submenu;
-        $link = 'http://pdfposter.com';
-        $submenu['edit.php?post_type=pdfposter'][] = array( 'PRO Version Demo', 'manage_options', $link, 'meta'=>'target="_blank"' );
+        $link = 'https://bplugins.com/products/pdf-poster/#pricing';
+        $submenu['edit.php?post_type=pdfposter'][] = array( 'Upgrade to PRO', 'manage_options', $link, 'meta'=>'target="_blank"' );
     }
-
     function pdfp_admin_footer( $text ) {
         if ( 'pdfposter' == get_post_type() ) {
             $url = 'https://wordpress.org/support/plugin/pdf-poster/reviews/?filter=5#new-post';

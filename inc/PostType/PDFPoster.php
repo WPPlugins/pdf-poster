@@ -23,7 +23,6 @@ class Podcast{
             
             add_filter( 'filter_block_editor_meta_boxes', [$this, 'remove_metabox'] );
             add_action('use_block_editor_for_post', [$this, 'forceGutenberg'], 10, 2);
-            
         }
     }
 
@@ -173,7 +172,6 @@ class Podcast{
         $pluginUpdated = 1630223686;
         $publishDate = get_the_date('U', $post);
         $currentTime = current_time("U");
-
     
         if ($this->post_type === $post->post_type) {
             if($gutenberg){
@@ -181,7 +179,7 @@ class Podcast{
                     update_post_meta($post->ID, 'isGutenberg', true);
                     return true;
                 }else {
-                    if($isGutenberg || $pluginUpdated < $publishDate){
+                    if($isGutenberg){
                         return true;
                     }else {
                         remove_post_type_support($this->post_type, 'editor');
@@ -208,65 +206,6 @@ class Podcast{
         return $translation;
     }
 
-    // public static function createBlock($id){
-    //     //shares
-    //     $shares = [
-    //         '_pdfp_facebook' => 'facebook',
-    //         '_pdfp_twitter' => 'twitter',
-    //         '_pdfp_linkedin' => 'linkedin',
-    //         '_pdfp_pinterest' => 'pinterest',
-    //         '_pdfp_stumbleupon' => 'stumbleupon',
-    //         '_pdfp_whatsapp' => 'whatsapp',
-    //         '_pdfp_email' => 'email',
-    //     ];
-    //     $newShares = [];
-    //     foreach($shares as $key => $value){
-    //         if(get_post_meta($id, $key, true) == 'on'){
-    //             array_push($newShares, $value);
-    //         }
-    //     }
-
-    //     //podcasts
-    //     $podcasts = get_post_meta($id, '_pdfp_re_', true);
-    //     $newPodcasts = [];
-    //     foreach($podcasts as $podcast){
-    //         array_push($newPodcasts, [
-    //             'title' => $podcast['_pdfp_title'] ?? '',
-    //             'audio' => $podcast['_pdfp_audio']['url'] ?? '',
-    //             'image' => $podcast['_pdfp_image']['url'] ?? ''
-    //         ]);
-    //     }
-
-    //     //controls 
-    //     $controls = [
-    //         'play' => true,
-    //         'progress' => true,
-    //         'current-time' => true,
-    //         'mute' => true,
-    //         'volume' => true,
-    //         'settings' => get_post_meta($id, '_pdfp_setting_button', true) !== 'on' ? true : false,
-    //         'download' => get_post_meta($id, '_pdfp_download_button', true) !== 'on' ? true : false
-    //     ];
-
-    //     return [
-    //         'podcasts' => $newPodcasts, 
-    //         'shares' => $newShares,
-    //         'controls' => $controls,
-    //         'theme' => get_post_meta($id, '_pdfp_player_theme', true) == 'dark' ? 'dark' : 'light',
-    //         'featureImage' => get_post_meta($id, '_pdfp_disable_image', true) == 'on' ? false : true,
-    //         'loop' => get_post_meta($id, '_pdfp_audio_repeat', true) == 'once' ? false : true,
-    //         'showLabel' => get_post_meta($id, '_pdfp_social_label', true) == 'on' ? true : false,
-    //         'showCount' => get_post_meta($id, '_pdfp_social_count', true) == 'on' ? true : false,
-    //         'share' => get_post_meta($id, '_pdfp_disable_social', true) == 'on' ? false : true,
-    //     ];
-    // }
 }
 Podcast::instance();
 
-// <!-- wp:shortcode -->
-// [podcast id=3541]
-// <!-- /wp:shortcode -->
-
-// <!-- wp:pdp/podcast {"podcasts":[{"title":"title","audio":"http://localhost/freemius/wp-content/uploads/2021/04/বাবা-মানে-হাজার-বিকেল.mp3","image":"http://localhost/freemius/wp-content/plugins/liteweight-podcast/dist/img/default.png"}],"controls":{"play":true,"progress":true,"current-time":true,"mute":true,"volume":true,"settings":true,"downlaod":true,"Progress":true,"download":true}} /-->
-
-// <!-- wp:pdp/podcast {"podcasts":[{"title":"titled","audio":"audio","image":"http://localhost/freemius/wp-content/plugins/liteweight-podcast/dist/img/default.png"}],"controls":{"play":true,"progress":true,"current-time":true,"mute":true,"volume":true,"settings":false,"downlaod":true,"download":true},"theme":"dark","featureImage":true,"loop":true,"showLabel":true,"showCount":true,"shares":["whatsapp","email"]} /-->
