@@ -1,10 +1,10 @@
 === PDF Poster - PDF Embedder Plugin for Wordpress ===
-Contributors: abuhayat
+Contributors: bplugins, shehabulislam
 Tags: PDF Embedder, embed pdf, pdf viewer, pdf, pdf plugin, document, google
 Donate link: https://gum.co/wpdonate
 Requires at least: 5.0
 Tested up to: 5.5
-Stable tag: 1.5
+Stable tag: 1.6.3
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -130,3 +130,6 @@ If you find a conflict between our plugin and a third-party plugin, please let u
 = 1.5 =
 * Fix Gutenberg block issue
 * Fix toggle menu in viewer
+
+= 1.6 =
+* Fix isuue and make compatible with Wordpress 5.5 Version
