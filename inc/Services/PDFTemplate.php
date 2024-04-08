@@ -267,7 +267,7 @@ class PDFTemplate{
             </div>
             <div class="iframe_wrapper" >
                 <span class="close">&times;</span>
-                <iframe  id="<?php echo esc_attr("frame-".self::$uniqid); ?>" class="pdfp_iframe" width="<?php echo esc_attr($t['width']); ?>" height="<?php echo esc_attr($t['height']);?>" data-source="<?php echo esc_url($t['final_url']);?>&new" src="<?php echo esc_url($t['demo_url']);?>"></iframe>
+                <iframe title="<?php echo esc_attr(basename($t['final_url'])) ?>" id="<?php echo esc_attr("frame-".self::$uniqid); ?>" class="pdfp_iframe" width="<?php echo esc_attr($t['width']); ?>" height="<?php echo esc_attr($t['height']);?>" data-source="<?php echo esc_url($t['final_url']);?>&new" src="<?php echo esc_url($t['demo_url']);?>"></iframe>
             </div>
 	    </div>
         <?php

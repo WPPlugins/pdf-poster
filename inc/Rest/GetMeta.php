@@ -5,6 +5,7 @@ use PDFPro\Model\Block;
 use PDFPro\Model\AdvanceSystem;
 
 class GetMeta{
+    public $route = '';
     function __construct(){
         $this->route = '/single(?:/(?P<id>\d+))?';
         add_action('rest_api_init', [$this, 'single_doc']);

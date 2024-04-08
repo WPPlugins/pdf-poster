@@ -32,117 +32,117 @@ function pdfp_cpt_content_func($atts){
     $page = get_fpdf_post_meta($id, 'jump_to', '0');
     $custom_css = get_fpdf_post_meta($id, 'custom_css', '');
 
-?>
-<?php ob_start(); 
+	?>
+	<?php ob_start(); 
 
-	if($protect){
-		$viewer_base_url= PDFPRO_PLUGIN_DIR."pdfjs-new/web/pviewer.php";}else{
-		$viewer_base_url= PDFPRO_PLUGIN_DIR."pdfjs-new/web/viewer.php";
-	}
-
-	$final_url = $viewer_base_url."?file=".$file_url."&nobaki=".$show_download_btn."&stdono=".$print."&onlypdf=$only_pdf&side=".$thumbnail_toggle_menu."&open=false#page=".$page;
-
-	$options = [
-		'baseURL' => $viewer_base_url,
-		'disableContent' => (boolean)get_post_meta($id,'pdfp_onei_pp_right_click', true)
-	]
-?>
-<?php if(!empty($file_url)){ ?>
-<div class="pdfp_main_wrapper" data-option='<?php echo wp_json_encode($options) ?>' style="width:100%; overflow:hidden;">
-	<div class="pdfp_cta_wrapper" style="width:100%; overflow:hidden; float:left;">
-	<?php if($show_filename == '1' && !$protect):?>File name :  <?php $name = basename($file_url); echo $name; ?><br/> <?php endif;?>
-	<?php if($show_download_btn === 'vera' && !$protect):?><a class="pdfp_download" download href="<?php echo $file_url; ?>"><button class="pdfp_download_btn" style="margin-right:15px;"><?php echo $download_btn_text; ?></button></a><?php endif;//Download button ?>	
-	<?php if($view_fullscreen_btn === 'true'):?><a class="pdfp_fullscreen" target="<?php echo $vfbtntb; ?>"  href="<?php echo $final_url; ?>"><button class="pdfp_fullscreen_btn" ><?php echo $fullscreen_btn_text; ?></button></a><?php endif; //View full screen button ?>
-	</div>
-	<div class="pdfp_frame_wrapper" style="width:100%; overflow:hidden; padding-top:10px;">
-	<?php
-		if($default_browser === '1' && getBrowser() === 'Edge'){ ?>
-			<iframe class="pdfp_frame" id="fra<?php echo $id; ?>" onload="disable<?php echo $id; ?>();" onMyLoad="disable<?php echo $id; ?>();" width="<?php echo $width['width'].$width['unit']; ?>" height="<?php echo $height['height'].$height['unit'];?>" src="<?php  echo $file_url;?>">
-		</iframe>
-		<?php }	else { ?>
-			<iframe class="pdfp_frame" id="fra<?php echo $id; ?>" onload="disable<?php echo $id; ?>();" onMyLoad="disable<?php echo $id; ?>();" width="<?php echo $width['width'].$width['unit']; ?>" height="<?php echo $height['height'].$height['unit'];?>" src="<?php  echo $final_url;?>">
-		</iframe>
-		<?php } ?>
-	</div>
-</div>
-<style type="text/css">
-<?php echo pdfp_retrive_option_value('custom_css','pdfp_css','/Custom CSS/'); ?>
-</style>
-<?php if($protect): ?>
-<script type="text/jscript">
-
-  function disable<?php echo $id; ?>()
-  {
-	document.addEventListener('keydown', function (event) {
-		if(event.ctrlKey){
-			if(event.key === 's' || event.key === 'a'){
-				event.preventDefault();
-			}
+		if($protect){
+			$viewer_base_url= PDFPRO_PLUGIN_DIR."pdfjs-new/web/pviewer.php";}else{
+			$viewer_base_url= PDFPRO_PLUGIN_DIR."pdfjs-new/web/viewer.php";
 		}
-	});
-	 document.getElementById("fra<?php echo $id; ?>").contentWindow.document.oncontextmenu = function(){
-		<?php if(get_post_meta($id,'pdfp_onei_pp_disable_alert', true)==='on'): ?>
-			return false;
-		<?php else: ?>
-			alert("Please don't copy !");
-		<?php endif; ?>
-		
-		  return false;
-		};    
-  }  
 
-  	const blobURL<?php echo esc_html($id); ?> = async () => {
-		  
-		  let src = iframe?.src;
-		  let source = src.match(/\?file=(.+\.pdf)/);
-		  if(!source){
-			  return false;
-		  }
-		  source = source[1];
-          let objUrl = null;
-          const result = await fetch(source);
-          const blob = await result.blob();
-          objUrl = URL.createObjectURL(blob);
-          // disable context menu
-          document.oncontextmenu = function (e) {
-            e.preventDefault();
-          };
+		$final_url = $viewer_base_url."?file=".$file_url."&nobaki=".$show_download_btn."&stdono=".$print."&onlypdf=$only_pdf&side=".$thumbnail_toggle_menu."&open=false#page=".$page;
 
-          // disable ctrl, alt, shift, f12
-          document.onkeydown = function (e) {
-            if (e.ctrlKey || e.shiftKey || e.altKey || e.key === "F12") {
-              return false;
-            } else {
-              return true;
-            }
-          };
-		  source = src.replace(/\?file=(.+\.pdf)/i, `?file=${objUrl}`);
-		  iframe.src = source;
-          return objUrl;
-        };
-		blobURL<?php echo esc_html($id); ?>();
-  
-</script>
-<style type="text/css" media="print">
-		body {
-			-webkit-user-select: none;
-			-moz-user-select: -moz-none;
-			-ms-user-select: none;
-			user-select: none;
-		}
-    *{ display: none; }
-</style>
-<?php else: ?>
+		$options = [
+			'baseURL' => $viewer_base_url,
+			'disableContent' => (boolean)get_post_meta($id,'pdfp_onei_pp_right_click', true)
+		]
+	?>
+	<?php if(!empty($file_url)){ ?>
+	<div class="pdfp_main_wrapper" data-option='<?php echo wp_json_encode($options) ?>' style="width:100%; overflow:hidden;">
+		<div class="pdfp_cta_wrapper" style="width:100%; overflow:hidden; float:left;">
+		<?php if($show_filename == '1' && !$protect):?>File name :  <?php $name = basename($file_url); echo $name; ?><br/> <?php endif;?>
+		<?php if($show_download_btn === 'vera' && !$protect):?><a class="pdfp_download" download href="<?php echo $file_url; ?>"><button class="pdfp_download_btn" style="margin-right:15px;"><?php echo $download_btn_text; ?></button></a><?php endif;//Download button ?>	
+		<?php if($view_fullscreen_btn === 'true'):?><a class="pdfp_fullscreen" target="<?php echo $vfbtntb; ?>"  href="<?php echo $final_url; ?>"><button class="pdfp_fullscreen_btn" ><?php echo $fullscreen_btn_text; ?></button></a><?php endif; //View full screen button ?>
+		</div>
+		<div class="pdfp_frame_wrapper" style="width:100%; overflow:hidden; padding-top:10px;">
+		<?php
+			if($default_browser === '1' && getBrowser() === 'Edge'){ ?>
+				<iframe title="<?php echo esc_attr(basename($file_url)) ?>" class="pdfp_frame" id="fra<?php echo $id; ?>" onload="disable<?php echo $id; ?>();" onMyLoad="disable<?php echo $id; ?>();" width="<?php echo $width['width'].$width['unit']; ?>" height="<?php echo $height['height'].$height['unit'];?>" src="<?php  echo $file_url;?>">
+			</iframe>
+			<?php }	else { ?>
+				<iframe title="<?php echo esc_attr(basename($file_url)) ?>" class="pdfp_frame" id="fra<?php echo $id; ?>" onload="disable<?php echo $id; ?>();" onMyLoad="disable<?php echo $id; ?>();" width="<?php echo $width['width'].$width['unit']; ?>" height="<?php echo $height['height'].$height['unit'];?>" src="<?php  echo $final_url;?>">
+			</iframe>
+			<?php } ?>
+		</div>
+	</div>
+	<style type="text/css">
+	<?php echo pdfp_retrive_option_value('custom_css','pdfp_css','/Custom CSS/'); ?>
+	</style>
+	<?php if($protect): ?>
 	<script type="text/jscript">
-  function disable<?php echo $id; ?>()
-  {
-	   return; 
-  }  
-</script>
-<?php endif;?>	
-<?php } else { echo "<h3>Oops ! You forgot to select a pdf file. </h3>";}?>
-<?php $output = ob_get_clean(); return $output;?>
-<?php
+
+	function disable<?php echo $id; ?>()
+	{
+		document.addEventListener('keydown', function (event) {
+			if(event.ctrlKey){
+				if(event.key === 's' || event.key === 'a'){
+					event.preventDefault();
+				}
+			}
+		});
+			document.getElementById("fra<?php echo $id; ?>").contentWindow.document.oncontextmenu = function(){
+				<?php if(get_post_meta($id,'pdfp_onei_pp_disable_alert', true)==='on'): ?>
+					return false;
+				<?php else: ?>
+					alert("Please don't copy !");
+				<?php endif; ?>
+				
+				return false;
+			};    
+	}  
+
+		const blobURL<?php echo esc_html($id); ?> = async () => {
+			
+			let src = iframe?.src;
+			let source = src.match(/\?file=(.+\.pdf)/);
+			if(!source){
+				return false;
+			}
+			source = source[1];
+			let objUrl = null;
+			const result = await fetch(source);
+			const blob = await result.blob();
+			objUrl = URL.createObjectURL(blob);
+			// disable context menu
+			document.oncontextmenu = function (e) {
+				e.preventDefault();
+			};
+
+			// disable ctrl, alt, shift, f12
+			document.onkeydown = function (e) {
+				if (e.ctrlKey || e.shiftKey || e.altKey || e.key === "F12") {
+				return false;
+				} else {
+				return true;
+				}
+			};
+			source = src.replace(/\?file=(.+\.pdf)/i, `?file=${objUrl}`);
+			iframe.src = source;
+			return objUrl;
+			};
+			blobURL<?php echo esc_html($id); ?>();
+	
+	</script>
+	<style type="text/css" media="print">
+			body {
+				-webkit-user-select: none;
+				-moz-user-select: -moz-none;
+				-ms-user-select: none;
+				user-select: none;
+			}
+		*{ display: none; }
+	</style>
+	<?php else: ?>
+		<script type="text/jscript">
+	function disable<?php echo $id; ?>()
+	{
+		return; 
+	}  
+	</script>
+	<?php endif;?>	
+	<?php } else { echo "<h3>Oops ! You forgot to select a pdf file. </h3>";}?>
+	<?php $output = ob_get_clean(); return $output;?>
+	<?php
 }
 // add_shortcode('pdf','pdfp_cpt_content_func');
 

@@ -108,9 +108,8 @@ class MetaBox{
 				array(
 					'id' => 'show_download_btn',
 					'title' => 'Show download button on top',
-					'class' => 'bplugins-meta-readonly',
 					'type' => 'switcher',
-					'default' => $this->pdfp_preset('preset_show_download_btn', false),
+					'default' => $this->pdfp_preset('preset_show_download_btn', true),
 					'desc' => 'Check if you want to show "Download" Button in the top of the viewer.'
 				),
 				array(

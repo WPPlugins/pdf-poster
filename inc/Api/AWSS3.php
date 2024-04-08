@@ -54,7 +54,3 @@ class AWSS3 {
     }
 }
 
-$obj = new AWSS3('abuhayat', 'ap-south-1', 'AKIAJCHRT43NEIWSZZ4Q', '8Vv7I0yLNcxgVyAoshCJGRWbliM7bhGuTH0BQOdg');
-echo '<pre>';
-print_r( $obj->getObjects());
-echo '</pre>';
