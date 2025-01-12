@@ -11,6 +11,14 @@ class EnqueueAssets{
         // Media button
         add_action('wp_enqueue_media', [$this, 'pdfp_media_button_js_file']);
         add_action('script_loader_tag', [$this, 'script_loader_tag'], 10, 3);
+        add_action('init', [$this, 'init']);
+    }
+
+    /** 
+     * inti action
+     */
+    public function init(){
+        // wp_register_style('pdfp-editor', PDFPRO_PLUGIN_DIR.'build/editor.css', [], PDFPRO_VER);
     }
 
     /**

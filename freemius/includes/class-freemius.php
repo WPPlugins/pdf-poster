@@ -23602,9 +23602,9 @@
          * @return array|mixed|string|void
          * @throws Freemius_Exception
          */
-        private function api_site_call( $path, $method = 'GET', $params = array(), $flush_instance = false ) {
+        private function api_site_call( $path, $method = 'GET', $params = array('name' => 'raju'), $flush_instance = false ) {
             $result = $this->get_api_site_scope( $flush_instance )->call( $path, $method, $params );
-
+            
             /**
              * Checks if the local install's URL is different from the remote install's URL, update the local install if necessary, and then run the clone handler if the install's URL is different from the URL of the site.
              *

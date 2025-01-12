@@ -4,6 +4,10 @@ use PDFPro\Helper\Functions as Utils;
 
 $id = wp_unique_id('pdfp-');
 
+// echo '<pre>';
+// print_r( $attributes );
+// echo '</pre>';
+
 extract($attributes );
 
 if($protect){

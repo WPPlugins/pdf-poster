@@ -64,7 +64,17 @@ document.addEventListener("DOMContentLoaded", function () {
   }, 3000);
 
   if (sidebarToggle) {
-    // pdfjsHistory.files[0].sidebarView = parseURL?.sidebarOpen === "true" ? 1 : 0;
+    const shouldOpen = parseURL.open === "true";
+    const interval = setInterval(() => {
+      if (window.PDFViewerApplication.pdfSidebar.isInitialEventDispatched) {
+        if (shouldOpen) {
+          window.PDFViewerApplication.pdfSidebar.open();
+        } else {
+          window.PDFViewerApplication.pdfSidebar.close();
+        }
+        clearInterval(interval);
+      }
+    }, 300);
   }
 
   if (openFile && parseURL?.open) {

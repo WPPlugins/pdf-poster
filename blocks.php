@@ -28,9 +28,9 @@ class RegisterBlock{
     }
 
     function enqueue_script(){
-        wp_register_script(	'pdfp-editor', PDFPRO_PLUGIN_DIR.'dist/editor.js', array( 'wp-blocks', 'wp-i18n', 'wp-element', 'wp-editor', 'jquery'  ), PDFPRO_VER, true );
+        // wp_register_script(	'pdfp-editor', PDFPRO_PLUGIN_DIR.'build/editor.js', array( 'wp-blocks', 'wp-i18n', 'wp-element', 'wp-editor', 'jquery'  ), PDFPRO_VER, true );
 
-        wp_register_style( 'pdfp-editor', PDFPRO_PLUGIN_DIR. 'dist/editor.css' , array(), PDFPRO_VER );
+        wp_register_style( 'pdfp-editor', PDFPRO_PLUGIN_DIR. 'build/editor.css' , array(), PDFPRO_VER );
 
         register_block_type(PDFPRO_PATH.'build/blocks/pdf-poster');
 

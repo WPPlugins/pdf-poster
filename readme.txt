@@ -3,8 +3,8 @@ Contributors: abuhayat, shehabulislam, freemius,bplugins
 Tags: PDF Embedder, embed pdf, pdf viewer, pdf, pdf plugin
 Donate link: https://www.buymeacoffee.com/abuhayat/
 Requires at least: 5.0
-Tested up to: 6.6.2
-Stable tag: 2.1.24
+Tested up to: 6.7.1
+Stable tag: 2.2.0
 Requires PHP: 7.1
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -94,6 +94,8 @@ Get The PRO -> :  [BUY The PDF Poster PRO ](https://gum.co/zUvK "BUY NOW")
 * **fullscreen_btn_text** (optional): Text for the fullscreen button.
   * Default: `"View Fullscreen"`
   * Example: `fullscreen_btn_text="Open Fullscreen"`
+  
+
 
 ### How to use PDF Poster- step-by-step guide
 - After installation, you can see a sidebar menu in the WordPress dashboard called "PDF Poster"

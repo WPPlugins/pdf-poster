@@ -1,5 +1,6 @@
 {
   "apiVersion": "1",
+  "version": "2.2.0",
   "name": "pdfp/pdfposter",
   "title": "PDF Poster",
   "description": "",
@@ -15,7 +16,9 @@
     "pdfp-public",
     "wp-block-editor"
   ],
-  "editorStyle": "file:./index.css",
+  "editorStyle": [
+    "file:./index.css"
+  ],
   "style": "file:./style-view.css",
   "render": "file:./render.php",
   "viewScript": [
@@ -140,6 +143,24 @@
         "showAnnotationTools": true,
         "showFullScreen": false,
         "embedMode": "SIZED_CONTAINER"
+      }
+    },
+    "popupOptions": {
+      "type": "object",
+      "default": {
+        "enabled": false,
+        "text": "Open PDF",
+        "btnStyle": {
+          "background": "#2271b1",
+          "color": "#fff",
+          "fontSize": "16px",
+          "padding": {
+            "top": 10,
+            "right": 20,
+            "bottom": 10,
+            "left": 10
+          }
+        }
       }
     },
     "popupBtnStyle": {

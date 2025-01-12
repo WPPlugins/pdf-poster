@@ -106,6 +106,7 @@ class Functions{
     
         $height = self::isset($post_meta, 'height', ['height' => 1122, 'unit' => 'px']);
         $width = self::isset($post_meta, 'width', ['width' => 100, 'unit' => '%']);
+        $popupBtnPadding = self::isset($post_meta, 'popup_btn_padding', [ "top"=> 10, "right"=> 20, "bottom"=> 10, "left"=> 10 ]);
     
         return [
           "blockName" => "pdfp/pdfposter",
@@ -131,6 +132,16 @@ class Functions{
              'hrScroll' => self::isset($post_meta,  'hr_scroll', 0) === '1',
              'zoomLevel' => self::isset($post_meta,  'zoomLevel', null),
              'alert' => self::isset($post_meta,  'disable_alert', true) !== '1',
+             "popupOptions" => [
+                "enabled" =>  self::isset($post_meta,  'popup', 0) === '1',
+                "text" =>  self::isset($post_meta,  'popup_btn_text', 'Open PDF'),
+                "btnStyle" =>  [
+                    "background" =>   self::isset($post_meta,  'popup_btn_bg', '#1e73be'),
+                    "color" =>   self::isset($post_meta,  'popup_btn_color', '#fff'),
+                    "fontSize" =>   self::isset($post_meta,  'popup_btn_font_size', null).'rem',
+                    "padding" =>  $popupBtnPadding
+                ]
+            ],
           ]
         ];
       }
