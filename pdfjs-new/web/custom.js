@@ -42,10 +42,11 @@ document.addEventListener("DOMContentLoaded", function () {
   // const scrollHorizontalButton = document.getElementById("scrollHorizontal");
   // const scrollVerticalButton = document.getElementById("scrollVertical");
   const documentProperties = document.getElementById("documentPropertiesDialog");
+  const editorModeButtons = document.getElementById("editorModeButtons");
 
   let css = "";
   if (parseURL?.raw) {
-    css = `:root { --scrollbar-bg-color: transparent;--scrollbar-color: transparent; } body {background:transparent} .toolbar {display: none} .bottombar {display: none} .pdfViewer .page {border-image: url()} #viewerContainer{top:0} `;
+    css = `:root{--scrollbar-bg-color:transparent;} body {background:transparent} .toolbar {display: none} .bottombar {display: none} .pdfViewer .page {border-image: url()} #viewerContainer{top:0} `;
     // pdfjsHistory.files[0].sidebarView = 0;
   }
   if (parseURL?.hrscroll) {
@@ -81,6 +82,7 @@ document.addEventListener("DOMContentLoaded", function () {
     openFile.style.display = "none";
   }
 
+  // rmove print button
   if (parseURL?.stdono != "vera") {
     window.print = () => {
       console.warn("Print disabled!");
@@ -88,6 +90,14 @@ document.addEventListener("DOMContentLoaded", function () {
     print?.parentNode.removeChild(print);
     secondaryPrint?.parentNode.removeChild(secondaryPrint);
   }
+
+  // remove right sidebar toolbar
+  if (parseURL?.isHideRightToolbar === "true" && editorModeButtons) {
+
+    editorModeButtons.parentNode.removeChild(editorModeButtons);
+    console.log("right sidebar toolbar removed");
+  }
+
 
   if (download && parseURL?.nobaki != "vera") {
     window.addEventListener("selectstart", function (e) {
@@ -147,9 +157,10 @@ document.addEventListener("DOMContentLoaded", function () {
   }, 100);
 
   const disableKey = (e) => {
-    if (e.ctrlKey || e.shiftKey || e.altKey || e.key === "F12") {
+    if (((e.ctrlKey || e.metaKey) && e.key === "s") || e.key === "F12") {
       e.preventDefault();
       e.stopPropagation();
+      alert("Saving is disabled on this page");
       return false;
     } else {
       return true;

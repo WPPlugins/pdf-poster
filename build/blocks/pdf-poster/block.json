@@ -1,6 +1,6 @@
 {
-  "apiVersion": "1",
-  "version": "2.2.0",
+  "apiVersion": 2,
+  "version": "2.2.3",
   "name": "pdfp/pdfposter",
   "title": "PDF Poster",
   "description": "",
@@ -19,7 +19,7 @@
   "editorStyle": [
     "file:./index.css"
   ],
-  "style": "file:./style-view.css",
+  "style": "file:./view.css",
   "render": "file:./render.php",
   "viewScript": [
     "file:./view.js",
@@ -49,12 +49,26 @@
       "default": "16px"
     },
     "height": {
-      "type": "string",
-      "default": "1122px"
+      "type": [
+        "string",
+        "object"
+      ],
+      "default": {
+        "desktop": "840px",
+        "tablet": "700px",
+        "mobile": "400px"
+      }
     },
     "width": {
-      "type": "string",
-      "default": "100%"
+      "type": [
+        "object",
+        "string"
+      ],
+      "default": {
+        "desktop": "100%",
+        "tablet": "100%",
+        "mobile": "100%"
+      }
     },
     "showName": {
       "type": "boolean",
@@ -122,6 +136,13 @@
     "hrScroll": {
       "type": "boolean",
       "default": false
+    },
+    "isHideRightToolbar": {
+      "type": "boolean",
+      "default": false
+    },
+    "btnStyles": {
+      "type": "object"
     },
     "additional": {
       "type": "object",
