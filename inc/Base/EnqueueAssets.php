@@ -33,9 +33,9 @@ class EnqueueAssets
     {
         // wp_enqueue_script('jquery');
         wp_enqueue_style('pdfp-public',  PDFPRO_PLUGIN_DIR . 'build/public.css', array(), PDFPRO_VER);
-        wp_register_script('adobe-viewer', 'https://documentcloud.adobe.com/view-sdk/viewer.js', array(), PDFPRO_VER);
-        wp_register_script('pdfp-public', PDFPRO_PLUGIN_DIR . 'build/public.js', array(), PDFPRO_VER);
-        wp_register_script('dropbox-picker', 'https://www.dropbox.com/static/api/2/dropins.js');
+        wp_register_script('adobe-viewer', 'https://documentcloud.adobe.com/view-sdk/viewer.js', array(), PDFPRO_VER, true);
+        wp_register_script('pdfp-public', PDFPRO_PLUGIN_DIR . 'build/public.js', array(), PDFPRO_VER, true);
+        wp_register_script('dropbox-picker', 'https://www.dropbox.com/static/api/2/dropins.js', [], '1.0', true);
 
         $option = get_option('fpdf_option', []);
 
