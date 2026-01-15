@@ -2,9 +2,9 @@
 Contributors: bplugins, abuhayat, shehabulislam, freemius
 Tags: embed pdf, pdf, pdf embedder, pdf plugin, pdf viewer
 Donate link: https://www.buymeacoffee.com/abuhayat/
-Requires at least: 5.0
-Tested up to: 6.8
-Stable tag: 2.3.0
+Requires at least: 5.2
+Tested up to: 6.9
+Stable tag: 2.3.1
 Requires PHP: 7.1
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -13,7 +13,6 @@ PDF Poster lets you embed PDF files in WordPress using a responsive viewer and b
 
 == Description ==
 **The Ultimate PDF Embedder Plugin for WordPress, Loved by Over 20,000+ Users**
-
 
 [**PDF Poster**](https://bplugins.com/products/pdf-poster/) | [**Documentation**](https://bplugins.com/docs/pdf-poster/) | [**Pricing**](https://bplugins.com/products/pdf-poster/pricing) | [**Support**](https://bplugins.com/support/) | [**Demo**](https://bplugins.com/products/pdf-poster/#demos)
 
@@ -232,7 +231,6 @@ If you find a conflict between our plugin and a third-party plugin, please let u
 Please report security bugs found in the source code of the PDF Poster plugin through the [Patchstack Vulnerability Disclosure Program](https://patchstack.com/database/vdp/9e5fbc24-d506-44cf-b163-a113692136c7). The Patchstack team will assist you with verification, CVE assignment, and notify the developers of this plugin.
 
 
-
 == Screenshots ==
 
 1. Sidebar menu
@@ -243,8 +241,12 @@ Please report security bugs found in the source code of the PDF Poster plugin th
 
 == Changelog ==
 
+= 2.3.1 - 22 Sep, 2025 =
+* Fixed: Fullscreen issue
+* Fixed: Divi Builder Image Upload issue
+
 = 2.3.0 - 13 Aug, 2025 =
-+ New Page: Dashboard
+* New Page: Dashboard
 * Fixed: Fixed Preset Preview issue
 * Fixed: Adobe Embedder issue
 * Improved: Code
