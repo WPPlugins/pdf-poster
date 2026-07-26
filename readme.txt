@@ -1,170 +1,104 @@
-=== PDF Poster – Display PDF Files with Custom Viewer ===
+=== PDF Poster – let visitors read PDFs without leaving the page ===
 Contributors: bplugins, abuhayat, shehabulislam, taninrahman, farazi1,  freemius
 Tags: embed pdf, pdf, pdf embedder, pdf plugin, pdf viewer
-Donate link: https://www.buymeacoffee.com/abuhayat/
-Requires at least: 5.0.3
 Tested up to: 7.0
-Stable tag: 2.5.3
+Stable tag: 2.5.4
 Requires PHP: 7.1
+Requires at least: 5.0.3
+Donate link: https://www.buymeacoffee.com/abuhayat/
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
-PDF Poster lets you embed PDF files in WordPress using a responsive viewer and block support, including full-screen, download, and print options.
+Embed PDF files in WordPress with a responsive viewer, Gutenberg block, and shortcode – full-screen, download, and print options included.
 
 == Description ==
-**The Ultimate PDF Embedder Plugin for WordPress, Loved by Over 20,000+ Users**
 
+**Embed brochures, eBooks, and documents directly in your posts and pages – visitors read them right on your site, with full-screen, print, and download at their fingertips.**
 
 [**PDF Poster**](https://bplugins.com/products/pdf-poster/) | [**Documentation**](https://bplugins.com/docs/pdf-poster/) | [**Pricing**](https://bplugins.com/products/pdf-poster/pricing) | [**Support**](https://bplugins.com/support/) | [**Demo**](https://bplugins.com/products/pdf-poster/#demos)
 
-[**PDF Poster**](https://bplugins.com/products/pdf-poster/) is a flexible plugin that allows you to embed PDF documents directly into WordPress posts, pages, widgets, or templates. Whether you're sharing brochures, eBooks, business files, or portfolios, the plugin provides a responsive and accessible layout that works across all devices.
+https://youtube.com/watch?v=419cCdIRf3g
 
-The plugin supports the Gutenberg block editor. It includes content protection, customization options for layout dimensions, full-screen mode, download and print buttons, and file display settings.
+### Why PDF Poster?
 
+Forcing visitors to download a PDF is friction. **PDF Poster** – trusted by over 20,000 users – embeds PDF documents directly into WordPress posts, pages, widgets, or templates in a responsive, accessible viewer that works across all devices. Share brochures, eBooks, business files, or portfolios where people can actually read them.
 
-### Key Features – Free Version
-- **Responsive Width & Height**: Fully customizable dimensions for Desktop, Tablet, and Mobile devices.
+The plugin supports the Gutenberg block editor and includes customization for layout dimensions, full-screen mode, download and print buttons, filename display, and file display settings – plus content protection options in Pro.
 
-- **Print Support**: Let users print PDFs directly from the viewer.
+### Free Features
 
-- **Filename Display**: Show the PDF file name clearly at the top.
+- **Responsive Width & Height:** Fully customizable dimensions for desktop, tablet, and mobile devices.
+- **Print Support:** Let users print PDFs directly from the viewer.
+- **Filename Display:** Show the PDF file name clearly at the top.
+- **Full-Screen Button:** Enhance readability with a dynamic full-screen toggle.
+- **Download Button:** One-click download placed conveniently at the top.
+- **Gutenberg Block Integration:** Easily add PDFs using the block editor.
+- **User-Friendly Viewer:** Smooth scrolling and reading experience across all devices.
 
-- **Full-Screen Button**: Enhance readability with a dynamic full-screen toggle.
+### Pro Version
 
-- **Download Button**: One-click download is placed conveniently at the top.
-
-- **Gutenberg Block Integration**: Easily add PDFs using the block editor.
-
-- **User-Friendly Viewer**: Smooth scrolling and reading experience across all devices.
-
-
-### PDF Poster Pro – Unlock Advanced Features
 [**PDF Poster Pro**](https://bplugins.com/products/pdf-poster/pricing) adds features for advanced layout, control, and document protection.
 
-**Pro Features Include:**
+**Pro features include:**
 
-- **FlipBook Viewer**: Provide an interactive, book-like reading experience for your PDFs.
-
-- **Raw PDF Viewer**: Embed clean PDFs without black frames or toolbars.
-
-- **Content Protection**: Disable right-clicks and copying to safeguard your documents.
-
-- **Preset Viewer Settings**: Save time by setting default viewer preferences globally.
-
-- **Shortcode Embedding**: Use **`[pdf_embed]`** to place PDFs anywhere — no clutter.
-
-- **Classic Editor Tools**: Includes a quick embed tool and shortcode generator.
-
-- **Additional Gutenberg Blocks**: Includes 2 extra blocks for more flexibility.
-
-- **Sidebar Toggle Menu**: Allow viewers to navigate easily using a collapsible sidebar.
-
-- **Full Control Over Buttons**: Show/hide download and full-screen buttons.
-
-- **Translate Buttons**: Customize labels like “**Download**” and “**Full-Screen**” for localization.
-
-- **Jump to Page**: Set a specific page number to open by default.
-
-- **Zoom Level**: Predefine a zoom percentage or leave it on auto.
-
-- **Open in New Window**: Choose to open PDFs in a separate tab.
-
-- **Google Doc Viewer**: Use this option to bypass PDF block issues in some browsers.
-
-- **Horizontal Scrollbar**: Enable horizontal scrolling as the default for wide PDFs.
-
-- **Thumbnails Toggle**: Show/hide thumbnail navigation panel.
-
-- **Thumbnails Open by Default**: Improve navigation with thumbnails visible on load.
-
-- **Always Load the Latest Version**: Ensure viewers always see the updated PDF file.
-
-- **Enable Popup Viewer**: Display PDFs in a modal popup window.
-
-- **Show Only PDF**: Hide the background and PDF menu for a distraction-free layout.
+- **FlipBook Viewer:** An interactive, book-like reading experience for your PDFs.
+- **Raw PDF Viewer:** Embed clean PDFs without black frames or toolbars.
+- **Content Protection:** Disable right-clicks and copying to safeguard your documents.
+- **Preset Viewer Settings:** Set default viewer preferences globally.
+- **Shortcode Embedding:** Use `[pdf_embed]` to place PDFs anywhere.
+- **Classic Editor Tools:** Quick embed tool and shortcode generator.
+- **Additional Gutenberg Blocks:** 2 extra blocks for more flexibility.
+- **Sidebar Toggle Menu:** Collapsible sidebar for easy navigation.
+- **Full Control Over Buttons:** Show/hide download and full-screen buttons, and translate their labels.
+- **Jump to Page & Zoom Level:** Open on a specific page with a predefined zoom.
+- **Open in New Window & Popup Viewer:** Open PDFs in a separate tab or a modal popup.
+- **Google Doc Viewer:** Bypass PDF block issues in some browsers.
+- **Thumbnails & Horizontal Scrollbar:** Thumbnail navigation panel and horizontal scrolling for wide PDFs.
+- **Always Load the Latest Version:** Ensure viewers always see the updated PDF file.
+- **Show Only PDF:** Hide the background and PDF menu for a distraction-free layout.
+- **Slider and Scroll Viewer:** Additional viewer display modes.
+- **Annotation Mode & Link Behavior:** Annotation mode and open-links-in-new-tab settings for the default viewer.
 
 [**Try the PDF Poster PRO**](https://bplugins.com/products/pdf-poster/pricing) – Unlock all premium features now!
 
+### How to Use
 
-### How to Use PDF Poster – Step-by-Step Guide
+1. After installing, go to the **PDF Poster** menu in your WordPress dashboard.
+2. Upload one or more PDF documents.
+3. Copy the shortcode shown in the editor or PDF list.
+4. Paste the shortcode into any post, page, or widget area.
+5. Hit **Publish** – enjoy your beautifully embedded PDF!
 
-https://youtube.com/watch?v=419cCdIRf3g
+**Using the block editor?**
 
-Getting started with PDF Poster is quick and easy!
-
-#### Step-by-Step Instructions
-
-- After installing, go to the “PDF Poster” menu in your WordPress dashboard
-
-- Upload one or more PDF documents
-
-- Copy the Shortcode shown in the editor or PDF list
-
-- Paste the shortcode into any post, page, or widget area
-
-- Hit the Publish button.
-
-Enjoy your beautifully embedded PDF!
-
-**Gutenberg Block Integration**
-
-Using the block editor? Here’s how to embed PDFs in just a few clicks:
-Open a post or page in the WordPress editor
-
-- Click the + icon or use the slash command (/pdf)
-
-- Find PDF Poster under the Layout Elements category
-
-- Click the icon to insert the block
-
-- Choose your PDF from the media library
-
-- Hit Publish and enjoy!
+1. Open a post or page and click the **+** icon (or type `/pdf`).
+2. Insert the **PDF Poster** block.
+3. Choose your PDF from the media library and hit **Publish**.
 
 [**Live Demo**](https://bplugins.com/products/pdf-poster/#demos) | [**Get PDF Poster PRO**](https://bplugins.com/products/pdf-poster/pricing)
 
-
-### **Shortcode Usage**
-
-### Shortcode
+### Shortcode Usage
 
 [pdf_embed url="https://example.com/document.pdf" width="100%" height="842px" print="true" title="My PDF Document" download_btn="true" fullscreen_btn_text="View in Fullscreen"]
 
+**Attributes:**
 
-#### Attributes
-
-* **url** (required): The URL of the PDF file.
-  * Default: `null`
-  * Example: `url="https://example.com/document.pdf"`
-
-* **width** (optional): Width of the PDF viewer.
-  * Default: `"100%"`
-  * Example: `width="80%"`
-
-* **height** (optional): Height of the PDF viewer.
-  * Default: `"842px"`
-  * Example: `height="600px"`
-
-* **print** (optional): Display a print button.
-  * Accepted values: `"true"`, `"false"`
-  * Default: `"false"`
-  * Example: `print="true"`
-
+* **url** (required): The URL of the PDF file. Example: `url="https://example.com/document.pdf"`
+* **width** (optional): Width of the PDF viewer. Default: `"100%"`
+* **height** (optional): Height of the PDF viewer. Default: `"842px"`
+* **print** (optional): Display a print button. `"true"` or `"false"`, default `"false"`
 * **title** (optional): Title displayed above the PDF viewer.
-  * Default: `null`
-  * Example: `title="Document Title"`
+* **download_btn** (optional): Display a download button. `"true"` or `"false"`, default `"false"`
+* **fullscreen_btn_text** (optional): Text for the fullscreen button. Default: `"View Fullscreen"`
 
-* **download_btn** (optional): Display a download button.
-  * Accepted values: `"true"`, `"false"`
-  * Default: `"false"`
-  * Example: `download_btn="true"`
+### Use Cases
 
-* **fullscreen_btn_text** (optional): Text for the fullscreen button.
-  * Default: `"View Fullscreen"`
-  * Example: `fullscreen_btn_text="Open Fullscreen"`
+- **Businesses:** Publish brochures, price lists, and company documents.
+- **Authors & Publishers:** Let readers preview eBooks and reports on-page.
+- **Schools & Organizations:** Share newsletters, forms, and schedules.
+- **Portfolios:** Present design work and case studies as embedded PDFs.
 
-
-### User Feedback
+### What Users Say
 
 #### ⭐⭐⭐⭐⭐ [Weronika Zielinska – Empp](https://wordpress.org/support/topic/weronika-zielinska-empp/)
 
@@ -172,16 +106,13 @@ Open a post or page in the WordPress editor
 
 ***-[empp](https://wordpress.org/support/users/empp/)***
 
-
 #### ⭐⭐⭐⭐⭐ [good plugin](https://wordpress.org/support/topic/good-plugin-6365/)
 
 ❛❛***This pdf poster plugin does really solve my requirement.***❜❜
 
 ***-[a2zdoctors](https://wordpress.org/support/users/a2zdoctors/)***
 
-
-#### - Did you like this plugin? Dislike it? Have a feature request? [Please share your feedback with us](mailto:support@bplugins.com 'Send feedback')
-
+Did you like this plugin? Dislike it? Have a feature request? [Please share your feedback with us](mailto:support@bplugins.com 'Send feedback')
 
 ### Check out our other WordPress Plugins-
 
@@ -195,44 +126,55 @@ Open a post or page in the WordPress editor
 
 [**Advanced Post Block**](https://bplugins.com/products/advanced-post-block/) – Show posts and custom posts in different layouts.
 
-
 == Installation ==
 
-This section describes how to install the plugin and get it working.
-e.g.
-1. Upload `plugin-directory` to the `/wp-content/plugins/` directory
-2. Activate the plugin through the 'Plugins' menu in WordPress
-3. Use shortcode on page, post, or in widgets.
-4. If you want a news ticker in your theme php, Place `<?php echo do_shortcode('YOUR_SHORTCODE'); ?>` in your templates
+**From your WordPress dashboard (recommended):**
+
+1. Go to **Plugins → Add New**.
+2. Search for **"PDF Poster"**.
+3. Click **Install Now**, then **Activate**.
+4. Go to the **PDF Poster** menu to upload your first PDF, or add the PDF Poster block in the editor.
+
+**Manual installation:**
+
+1. Upload the plugin folder to the `/wp-content/plugins/` directory.
+2. Activate the plugin through the **Plugins** menu in WordPress.
+3. Use the shortcode on any page, post, or widget.
+4. To embed in theme PHP, place `<?php echo do_shortcode('YOUR_SHORTCODE'); ?>` in your template.
 
 == Frequently Asked Questions ==
 
-= How many PDF files can I embed using PDF Poster plugin? =
+= How many PDF files can I embed using the PDF Poster plugin? =
 
-There are no limitations! you can embed an unlimited number of PDF files.
+There are no limitations! You can embed an unlimited number of PDF files.
 
-= Can I embed MS Office document? =
+= Can visitors download or print the embedded PDF? =
 
-No, You can't. But we have another plugin for embedding Office Doc Called [Document Embedder](https://wordpress.org/plugins/document-emberdder "Document Embedder")
+Yes. You can show a download button and a print button in the viewer, and you can also disallow downloads – it's totally in your control.
 
-= Can I embed a PDF with a download option? =
+= Does PDF Poster work with the Gutenberg block editor? =
 
-Yes, You can allow / Disallow users to download the file, it's totally in your control.
+Yes. Add the PDF Poster block from the editor (or type `/pdf`), choose your PDF from the media library, and publish. A shortcode is also available for widgets and templates.
+
+= Can I make the viewer responsive for mobile devices? =
+
+Yes. Width and height are fully customizable per device – desktop, tablet, and mobile.
+
+= Can I embed an MS Office document? =
+
+No. But we have another plugin for embedding Office documents called [Document Embedder](https://wordpress.org/plugins/document-emberdder "Document Embedder").
 
 = Will this plugin work/be compatible with the theme I use? =
 
-This plugin is compatible with most themes. But, unfortunately, we cannot check it with all third-party themes (especially paid ones) for compatibility, therefore there are cases when this plugin does not work with a third-party theme. We constantly check this plugin for compatibility with third-party themes. If we find that this plugin is incompatible with a third-party theme, and if we can fix it on our part, we release an update of our plugin to fix the problem.
+This plugin is compatible with most themes. Unfortunately, we cannot check it against all third-party themes (especially paid ones), so there are cases when it may not work with a specific theme. We constantly check compatibility, and if we find that this plugin is incompatible with a third-party theme and we can fix it on our side, we release an update to fix the problem. If you find a conflict between our plugin and a third-party theme, please let us know and we will definitely release an update to fix it.
 
-If you find a conflict between our plugin and a third-party theme, please let us know and we will definitely release an update of our plugin to fix the problem.
- 
 = Will this plugin work/be compatible with other plugins that I use? =
-This plugin is compatible with most plugins. But, unfortunately, we cannot check it with all third-party plugins (especially paid ones) for compatibility, therefore there are cases when this plugin does not work with a third-party plugin. We constantly check this plugin for compatibility with third-party plugins. If we find that this plugin is incompatible with a third-party plugin, and if we can fix it on our part, we release an update of our plugin to fix the problem.
 
-If you find a conflict between our plugin and a third-party plugin, please let us know and we will definitely release an update of our plugin to fix the problem.
+This plugin is compatible with most plugins. Unfortunately, we cannot check it against all third-party plugins (especially paid ones), so there are cases when it may not work with a specific plugin. We constantly check compatibility, and if we find an incompatibility we can fix on our side, we release an update to fix the problem. If you find a conflict between our plugin and a third-party plugin, please let us know and we will definitely release an update to fix it.
 
 = Where do I report security bugs found in this plugin? =
-Please report security bugs found in the source code of the PDF Poster plugin through the [Patchstack Vulnerability Disclosure Program](https://patchstack.com/database/vdp/9e5fbc24-d506-44cf-b163-a113692136c7). The Patchstack team will assist you with verification, CVE assignment, and notify the developers of this plugin.
 
+Please report security bugs found in the source code of the PDF Poster plugin through the [Patchstack Vulnerability Disclosure Program](https://patchstack.com/database/vdp/9e5fbc24-d506-44cf-b163-a113692136c7). The Patchstack team will assist you with verification, CVE assignment, and notify the developers of this plugin.
 
 == Screenshots ==
 
@@ -241,12 +183,69 @@ Please report security bugs found in the source code of the PDF Poster plugin th
 3. Output / Frontend preview
 4. Full Screen preview
 
+== Source Code ==
+
+You can find the source code, report bugs, and contribute to the development of this plugin on our GitHub repository:
+[**PDF Poster on GitHub**](https://github.com/bPlugins/pdf-poster-wp)
+
+== This plugin bundles the following third-party JavaScript/PHP libraries. ==
+
+= PDF.js v3.38.1 (Legacy build) =
+* **File:** `assets/pdfjs-new/generic-legacy/pdf.js`
+* **Source:** https://mozilla.github.io/pdf.js/
+* **GitHub:** https://github.com/mozilla/pdf.js
+* **License:** Apache-2.0 – https://github.com/mozilla/pdf.js/blob/master/LICENSE
+* **Purpose:** High-performance, standard-compliant PDF rendering in the browser.
+
+= Freemius SDK v2.13.1 =
+* **Source:** https://freemius.com/
+* **GitHub:** https://github.com/Freemius/wordpress-sdk
+* **License:** GPLv3 – https://github.com/Freemius/wordpress-sdk/blob/master/LICENSE.txt
+* **Purpose:** Provides licensing, updates, and opt-in usage tracking/analytics.
+
+= Codestar Framework v2.3.0 =
+* **File:** `vendor/codestar-framework/`
+* **Source:** https://codestarframework.com/
+* **GitHub:** https://github.com/Codestar/codestar-framework
+* **License:** GPLv2 – https://github.com/Codestar/codestar-framework/blob/master/LICENSE
+* **Purpose:** Lightweight and modern options framework for settings and metaboxes.
+
+= bpl-tools =
+* **Source / GitHub:** https://github.com/bPlugins/bpl-tools
+* **License:** GPL-2.0-or-later – https://www.gnu.org/licenses/gpl-2.0.html
+* **Purpose:** Shared utility library providing admin dashboard components and common Gutenberg editor controls.
+* **External Services:** The library may connect to bPlugins, WordPress.org, and Freemius services for product data and checkout functionality. See full details: https://github.com/bPlugins/bpl-tools#external-requests--why-they-are-made
+
+= Montserrat Font (Google Fonts) =
+* **Source:** https://fonts.google.com/specimen/Montserrat
+* **License:** SIL Open Font License (OFL) – https://scripts.sil.org/OFL
+* **Purpose:** Primary typeface for the plugin interface.
+
+== This plugin optionally connects to the following external services for enhanced functionality. ==
+
+= Google Docs Viewer =
+* **Source:** https://docs.google.com/gview
+* **Purpose:** Used as a fallback rendering engine when native PDF.js fails or in specific viewer modes.
+* **Terms of Service:** https://policies.google.com/terms
+* **Privacy Policy:** https://policies.google.com/privacy
+
+= Adobe PDF Embed API =
+* **Source:** https://documentservices.adobe.com/view-sdk/main.js
+* **Purpose:** Provides an alternative high-quality viewing experience (requires user configuration).
+* **Terms of Use:** https://www.adobe.com/legal/terms.html
+* **Privacy Policy:** https://www.adobe.com/privacy/policy.html
 
 == Changelog ==
 
+= 2.5.4 - 15 June 2026 =
+* New: Added interactive PDF Chatbot assistant.
+* New: Added Slider and Scroll Viewer options.
+* New: Added Annotation Mode configuration for default viewer.
+* New: Added Open PDF links in new tab configuration for default viewer.
+
 = 2.5.3 - 10 June 2026 =
 * Update: Admin Dashboard aligned with the latest standard and bpl-tools layout.
-* Update: Update block.json version. 
+* Update: Update block.json version.
 * Security: Enhanced request validation and sanitized AJAX inputs.
 * Security: Secured public REST API endpoints with authentication checks.
 * Compliance: Added full uninstall cleanup routine for custom options and database tables.
@@ -340,7 +339,7 @@ Please report security bugs found in the source code of the PDF Poster plugin th
 * Fixed: _load_textdomain_just_in_time() was called incorrectly.
 
 = 2.2.1 - 28 Jan, 2025 =
-* Fixed: your site doesn’t include support for the "pdfp/pdfposter" block. 
+* Fixed: your site doesn’t include support for the "pdfp/pdfposter" block.
 * Update: WordPress SDK
 
 = 2.2.0 - 06 Oct, 2024 =
@@ -350,7 +349,7 @@ Please report security bugs found in the source code of the PDF Poster plugin th
 * Fixed: Overlapping content
 
 = 2.1.25 - 24 July, 2024 =
-* Fixed: 404 Not Found - PDFPro\Helper\Pipe::checkPipe() 
+* Fixed: 404 Not Found - PDFPro\Helper\Pipe::checkPipe()
 
 = 2.1.24 - 29 June, 2024 =
 * Fixed: iPad/iPhone issue
@@ -397,10 +396,10 @@ Please report security bugs found in the source code of the PDF Poster plugin th
 = 2.0.7 =
 * Forbidden issue fixed
 
-= 2.0.6 = 
+= 2.0.6 =
 * Disable Gutenberg as default shortcode generator
 
-= 2.0.3 = 
+= 2.0.3 =
 * Option to enable/disable Gutenberg Shortcode Generator
 
 = 2.0.0 =
@@ -414,17 +413,17 @@ Please report security bugs found in the source code of the PDF Poster plugin th
 = 1.5 =
 * Fix Gutenberg block issue
 * Fix toggle menu in viewer
- 
+
 = 1.4 =
 * Add support for Gutenberg Block
 
 = 1.3 =
-* Fix an issue 
+* Fix an issue
 
 = 1.2 =
 * removed an ad.
 * fix issue which causes centralize the content.
-* Improved performance. 
+* Improved performance.
 
 = 1.1 =
 * fix an issue with pdf positions
@@ -436,55 +435,3 @@ Please report security bugs found in the source code of the PDF Poster plugin th
 
 = 2.1.21 - 25 March, 2024 =
 * Fixed: Avada Builder style broken
-
-== Source Code ==
-
-You can find the source code, report bugs, and contribute to the development of this plugin on our GitHub repository:
-[**PDF Poster on GitHub**](https://github.com/bPlugins/pdf-poster-wp)
-
-== This plugin bundles the following third-party JavaScript/PHP libraries. ==
-
-= PDF.js v3.38.1 (Legacy build) =
-* **File:** `assets/pdfjs-new/generic-legacy/pdf.js`
-* **Source:** https://mozilla.github.io/pdf.js/
-* **GitHub:** https://github.com/mozilla/pdf.js
-* **License:** Apache-2.0 – https://github.com/mozilla/pdf.js/blob/master/LICENSE
-* **Purpose:** High-performance, standard-compliant PDF rendering in the browser.
-
-= Freemius SDK v2.13.1 =
-* **Source:** https://freemius.com/
-* **GitHub:** https://github.com/Freemius/wordpress-sdk
-* **License:** GPLv3 – https://github.com/Freemius/wordpress-sdk/blob/master/LICENSE.txt
-* **Purpose:** Provides licensing, updates, and opt-in usage tracking/analytics.
-
-= Codestar Framework v2.3.0 =
-* **File:** `vendor/codestar-framework/`
-* **Source:** https://codestarframework.com/
-* **GitHub:** https://github.com/Codestar/codestar-framework
-* **License:** GPLv2 – https://github.com/Codestar/codestar-framework/blob/master/LICENSE
-* **Purpose:** Lightweight and modern options framework for settings and metaboxes.
-
-= bpl-tools =
-* **Source / GitHub:** https://github.com/bPlugins/bpl-tools
-* **License:** GPL-2.0-or-later – https://www.gnu.org/licenses/gpl-2.0.html
-* **Purpose:** Shared utility library providing admin dashboard components and common Gutenberg editor controls.
-* **External Services:** The library may connect to bPlugins, WordPress.org, and Freemius services for product data and checkout functionality. See full details: https://github.com/bPlugins/bpl-tools#external-requests--why-they-are-made
-
-= Montserrat Font (Google Fonts) =
-* **Source:** https://fonts.google.com/specimen/Montserrat
-* **License:** SIL Open Font License (OFL) – https://scripts.sil.org/OFL
-* **Purpose:** Primary typeface for the plugin interface.
-
-== This plugin optionally connects to the following external services for enhanced functionality. ==
-
-= Google Docs Viewer =
-* **Source:** https://docs.google.com/gview
-* **Purpose:** Used as a fallback rendering engine when native PDF.js fails or in specific viewer modes.
-* **Terms of Service:** https://policies.google.com/terms
-* **Privacy Policy:** https://policies.google.com/privacy
-
-= Adobe PDF Embed API =
-* **Source:** https://documentservices.adobe.com/view-sdk/main.js
-* **Purpose:** Provides an alternative high-quality viewing experience (requires user configuration).
-* **Terms of Use:** https://www.adobe.com/legal/terms.html
-* **Privacy Policy:** https://www.adobe.com/privacy/policy.html
